@@ -20,6 +20,10 @@ export GOINSECURE=qwy.com
 export GONOSUMDB=qwy.com
 export GONOPROXY=qwy.com
 
+
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+
 # 加载代理配置（从单独的文件中加载）
 # [[ -f ~/.proxy.zsh ]] && source ~/.proxy.zsh
 
