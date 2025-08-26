@@ -30,7 +30,6 @@ export PATH=$PATH:$JAVA_HOME/bin
 export CLASSPATH=.:$JAVA_HOME/lib[1,3,5](@ref)
 
 # 设置 Qwen 环境变量
-export OPENAI_API_KEY="sk-6e6de766fbc24caeb585c8e3cb87851e"
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 export OPENAI_MODEL="qwen3-coder-plus"
 
