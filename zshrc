@@ -24,6 +24,11 @@ export GONOPROXY=qwy.com
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
 
+# 设置Java环境变量
+export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+export PATH=$PATH:$JAVA_HOME/bin
+export CLASSPATH=.:$JAVA_HOME/lib[1,3,5](@ref)
+
 # 加载代理配置（从单独的文件中加载）
 # [[ -f ~/.proxy.zsh ]] && source ~/.proxy.zsh
 
@@ -36,8 +41,10 @@ export HOMEBREW_PIP_INDEX_URL="https://pypi.mirrors.ustc.edu.cn/simple"
 export HOMEBREW_INSTALL_FROM_API=1
 export HOMEBREW_FORCE_BREWED_CURL=1
 
-# dotnet cnf
+# dotnet cnf, 临时的
 export DOTNET_ROOT="/usr/local/share/dotnet"
+export DOTNET_TOOLS="/users/maxiongmiao/.dotnet/tools"
+export PATH=$PATH:$DOTNET_TOOLS
 
 
 # 临时禁用 zinit，使用基本的 zsh 配置
