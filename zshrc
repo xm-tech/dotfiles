@@ -5,6 +5,10 @@ FUNCNEST=500
 
 # 启用 zprof 性能分析
 # zmodload zsh/zprof
+#
+
+# 加载 zsh_private
+[[ -f ~/.zsh_private ]] && source ~/.zsh_private
 
 # 优化自动建议插件的性能
 export ZSH_AUTOSUGGEST_MANUAL_REBIND=1  # 减少重新绑定的频率
@@ -33,8 +37,6 @@ export CLASSPATH=.:$JAVA_HOME/lib[1,3,5](@ref)
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 export OPENAI_MODEL="qwen3-coder-plus"
 
-# 加载代理配置（从单独的文件中加载）
-# [[ -f ~/.proxy.zsh ]] && source ~/.proxy.zsh
 
 # 设置 Homebrew 环境变量
 export HOMEBREW_API_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles/api"
@@ -49,6 +51,14 @@ export HOMEBREW_FORCE_BREWED_CURL=1
 export DOTNET_ROOT="/usr/local/share/dotnet"
 export DOTNET_TOOLS="/users/maxiongmiao/.dotnet/tools"
 export PATH=$PATH:$DOTNET_TOOLS
+
+# deepseek anthropic cnf
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+# export ANTHROPIC_API_KEY=${DEEPSEEK_API_KEY}
+export ANTHROPIC_AUTH_TOKEN=${DEEPSEEK_API_KEY}
+export ANTHROPIC_MODEL=deepseek-chat
+export ANTHROPIC_SMALL_FAST_MODEL=deepseek-chat
+
 
 
 # 临时禁用 zinit，使用基本的 zsh 配置

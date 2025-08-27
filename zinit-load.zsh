@@ -27,6 +27,10 @@ fi
 # 增加延迟时间，确保不与其他插件冲突
 # zinit ice wait'3' lucid atload'_zsh_autosuggest_start'
 # zinit light zsh-users/zsh-autosuggestions
+#
+
+# 加载 自定义私有env配置
+zinit snippet ~/.zsh_private
 
 # 暂时禁用语法高亮插件，看看是否解决问题
 zinit ice wait'4' lucid
@@ -66,11 +70,6 @@ zinit ice wait'3' lucid atinit'
   zinit snippet ~/.git.zsh
 }
 
-# 延迟加载私有配置
-[[ -r ~/.zsh_private ]] && {
-  zinit ice wait'2' lucid
-  zinit snippet ~/.zsh_private
-}
 
 # 加载代理 funcs 配置
 # [[ -f ~/.proxy.zsh ]] && source ~/.proxy.zsh

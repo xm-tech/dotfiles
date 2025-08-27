@@ -25,7 +25,7 @@ REQUIRED_COMMANDS := git curl vim nc
 all: install
 
 # 安装目标：创建目录、创建符号链接、设置git、创建hushlogin文件、安装TPM
-install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules fix_submodules
+install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules fix_submodules install_fy
 
 # 清理所有创建的符号链接
 clean: clean_vim_modular
@@ -317,6 +317,23 @@ bundle:
 	brew bundle || { echo "Error installing packages"; exit 1; }
 
 # =================================================================
+# ===================== 系统工具安装 ===============================
+# =================================================================
+
+# 安装fy命令到用户本地bin目录（如果存在）
+install_fy:
+	@echo "Checking if fy command exists..."
+	@if [ -f "$(HOME)/c/fy/bin/fy" ]; then \
+		echo "Installing fy command to ~/.local/bin..."; \
+		mkdir -p "$(HOME)/.local/bin"; \
+		ln -sf "$(HOME)/c/fy/bin/fy" "$(HOME)/.local/bin/fy"; \
+		echo "fy command installed successfully. You can now use 'fy' anywhere."; \
+	else \
+		echo "Warning: fy command not found at $(HOME)/c/fy/bin/fy"; \
+		echo "Skipping fy installation."; \
+	fi
+
+# =================================================================
 # ===================== 帮助信息 =================================
 # =================================================================
 
@@ -373,10 +390,13 @@ help:
 	@echo "$(BLUE)$(BOLD)Homebrew 包管理:$(RESET)"
 	@echo "  $(GREEN)bundle$(RESET)            - Install packages from Brewfile"
 	@echo "  $(GREEN)bundle_dump$(RESET)       - Export Homebrew packages to Brewfile"
+	@echo ""
+	@echo "$(BLUE)$(BOLD)系统工具安装:$(RESET)"
+	@echo "  $(GREEN)install_fy$(RESET)        - Install fy command to system path (if exists)"
 
 # 声明伪目标（不创建实际文件的目标）
 .PHONY: all clean install check_deps bundle bundle_dump create_dirs create_symlinks \
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
-        install_tmux_plugin_manager fix_submodules
+        install_tmux_plugin_manager fix_submodules install_fy
