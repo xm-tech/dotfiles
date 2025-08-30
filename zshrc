@@ -53,11 +53,14 @@ export DOTNET_TOOLS="/users/maxiongmiao/.dotnet/tools"
 export PATH=$PATH:$DOTNET_TOOLS
 
 # deepseek anthropic cnf
-export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-# export ANTHROPIC_API_KEY=${DEEPSEEK_API_KEY}
-export ANTHROPIC_AUTH_TOKEN=${DEEPSEEK_API_KEY}
-export ANTHROPIC_MODEL=deepseek-chat
-export ANTHROPIC_SMALL_FAST_MODEL=deepseek-chat
+# export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+# export ANTHROPIC_AUTH_TOKEN=${DEEPSEEK_API_KEY}
+# export ANTHROPIC_MODEL=deepseek-chat
+# export ANTHROPIC_SMALL_FAST_MODEL=deepseek-chat
+
+# gaccode claude cnf
+export ANTHROPIC_BASE_URL=https://gaccode.com/claudecode
+export ANTHROPIC_API_KEY=${GAC_CLAUDE_API_KEY}
 
 
 
