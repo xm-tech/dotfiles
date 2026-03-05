@@ -30,7 +30,7 @@ OPTIONAL_DEPS=(
     "icdiff:增强的 git diff"
     "tig:Git 浏览器"
     "bat:增强的 cat"
-    "ripgrep:快速搜索"
+    "rg:快速搜索 (ripgrep)"
     "node:coc.nvim LSP"
 )
 

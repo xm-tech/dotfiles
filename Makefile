@@ -329,6 +329,21 @@ bundle:
 # ===================== 系统工具安装 ===============================
 # =================================================================
 
+# 检查依赖
+check_deps_full:
+	@echo "Running dependency check..."
+	@bash $(DOTFILES)/scripts/check_deps.sh
+
+# 检查配置文件语法
+check_syntax:
+	@echo "Checking configuration syntax..."
+	@bash $(DOTFILES)/scripts/check_syntax.sh
+
+# 性能基准测试
+benchmark:
+	@echo "Running performance benchmark..."
+	@bash $(DOTFILES)/scripts/benchmark.sh
+
 # 安装fy命令到用户本地bin目录（如果存在）
 install_fy:
 	@echo "Checking if fy command exists..."
@@ -431,7 +446,7 @@ help:
 	@echo "  $(GREEN)install_mermaid_cli$(RESET) - Install mermaid-cli for generating diagrams"
 
 # 声明伪目标（不创建实际文件的目标）
-.PHONY: all clean install check_deps bundle bundle_dump create_dirs create_symlinks \
+.PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_dump create_dirs create_symlinks \
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
