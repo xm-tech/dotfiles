@@ -89,10 +89,12 @@ if (( $+commands[fzf] )); then
     fzf --zsh > ${ZINIT[SNIPPETS_DIR]}/fzf/fzf.zsh
     echo "# 生成于 $(date)" >> ${ZINIT[SNIPPETS_DIR]}/fzf/fzf.zsh
   fi
-  
+
   # 加载本地缓存的 fzf 脚本
   zinit ice wait'2' lucid
   zinit snippet ${ZINIT[SNIPPETS_DIR]}/fzf/fzf.zsh
 else
   echo "警告: fzf 未安装，请使用 'brew install fzf' 安装"
 fi
+
+# z.lua 通过 zshrc 后台异步加载（已移除 zinit 管理）

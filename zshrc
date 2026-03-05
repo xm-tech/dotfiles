@@ -26,12 +26,15 @@ export GONOPROXY=qwy.com
 
 
 export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
+export PATH=$GOPATH/bin:$PATH
 
 # 设置Java环境变量
 export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
-export PATH=$PATH:$JAVA_HOME/bin
-export CLASSPATH=.:$JAVA_HOME/lib
+export PATH=$JAVA_HOME/bin:$PATH
+# CLASSPATH 需要包含 jar 文件，使用 glob 匹配
+if [[ -d "$JAVA_HOME/lib" ]]; then
+  export CLASSPATH=.:$JAVA_HOME/lib/*.jar
+fi
 
 # 设置 Qwen 环境变量
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -57,38 +60,8 @@ if [[ -f ~/.local/share/zinit/zinit.git/zinit.zsh ]]; then
   [[ -f ~/.zinit-load.zsh ]] && source ~/.zinit-load.zsh
 fi
 
-# 加载 z.lua
-if [[ -f ~/.z.lua ]]; then
-  eval "$(lua ~/.z.lua --init zsh once enhanced)"
-fi
-
-# 延迟加载 pyenv
-if which pyenv-virtualenv-init > /dev/null; then
-  _load_pyenv() {
-    eval "$(pyenv virtualenv-init -)"
-  }
-  python() {
-    unfunction python
-    _load_pyenv
-    python "$@"
-  }
-  pip() {
-    unfunction pip
-    _load_pyenv
-    pip "$@"
-  }
-  pyenv() {
-    unfunction pyenv
-    _load_pyenv
-    pyenv "$@"
-  }
-fi
-
-# 异步加载其他配置
-{
-  # 设置可执行权限
-  [[ -f ~/.cht.sh ]] && chmod +x ~/.cht.sh
-} &!
+# z.lua 延迟加载（放在配置末尾，在 Starship 等加载完后）
+# 使用 once 标志避免重复加载
 
 # 优化 zsh 内置功能
 {
@@ -107,18 +80,18 @@ fi
   setopt PUSHD_SILENT
 } &!
 
-# 直接加载常用别名和函数，不通过 zinit
-# [[ -f ~/.aliases.zsh ]] && source ~/.aliases.zsh
-# [[ -f ~/.funcs.zsh ]] && source ~/.funcs.zsh
-# [[ -f ~/.git.zsh ]] && source ~/.git.zsh
-# [[ -f ~/.proxy.zsh ]] && source ~/.proxy.zsh
-
 # Amazon Q 后加载块
 # 保留 zprof 以便查看优化效果
 # zprof
 
 export PATH="$(yarn global bin):$PATH"
 export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+# z.lua 加载 - 放在末尾确保其他配置已加载
+# 使用 'once' 标志避免重复加载
+if [[ -f ~/.z.lua ]]; then
+  eval "$(lua ~/.z.lua --init zsh once enhanced)"
+fi
 
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"

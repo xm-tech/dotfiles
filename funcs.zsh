@@ -113,16 +113,37 @@ function zk(){
 }
 
 function mtr(){
-	cd /usr/local/Cellar/mtr/0.95/sbin && sudo ./mtr $1
+	# 动态查找 mtr 路径，避免版本号硬编码
+	local mtr_path
+	if command -v mtr &>/dev/null; then
+		mtr_path=$(command -v mtr)
+	elif [[ -x /usr/local/sbin/mtr ]]; then
+		mtr_path=/usr/local/sbin/mtr
+	elif [[ -x /opt/homebrew/sbin/mtr ]]; then
+		mtr_path=/opt/homebrew/sbin/mtr
+	else
+		echo "mtr not found"
+		return 1
+	fi
+	sudo "$mtr_path" $1
 }
 
-function ip(){
-	sh /Users/maxiongmiao/shell/shell-demo/ip.sh
-}
+# 仅当 ip.sh 存在时定义该函数
+if [[ -f "$HOME/shell/shell-demo/ip.sh" ]]; then
+	function ip(){
+		sh "$HOME/shell/shell-demo/ip.sh" $@
+	}
+fi
 
 ## the mobile hdd
 function hd(){
-	cd '/Volumes/My Passport'
+	# 条件判断，避免移动硬盘未挂载时报错
+	if [[ -d '/Volumes/My Passport' ]]; then
+		cd '/Volumes/My Passport'
+	else
+		echo "Error: Mobile HDD not mounted at /Volumes/My Passport"
+		return 1
+	fi
 }
 
 function fix_gh_history() {
@@ -161,10 +182,11 @@ function flushdns() {
 	sudo killall -HUP mDNSResponder
 }
 
-function pi-u32() {
-	ssh maxm@192.168.199.117
-}
-
-function pi-u64() {
-	ssh maxm@192.168.0.119
-}
+# SSH 到 Raspberry Pi - 将这些移到 ~/.zsh_private 以避免公开配置
+# function pi-u32() {
+# 	ssh maxm@192.168.199.117
+# }
+#
+# function pi-u64() {
+# 	ssh maxm@192.168.0.119
+# }
