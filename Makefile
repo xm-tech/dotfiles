@@ -28,7 +28,7 @@ all: install
 install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules fix_submodules install_fy
 
 # 清理所有创建的符号链接
-clean: clean_vim_modular
+clean: clean_vim_modular clean_zinit_cache
 	@echo "Cleaning up symlinks..."
 	@for file in $(DOT_FILES); do \
 		rm -f "$(HOME_DIR)/.$$file"; \
@@ -48,6 +48,15 @@ clean: clean_vim_modular
 	@echo "Removed symlink: $(HOME_DIR)/.tmux/plugins/tpm"
 	# rm -f /usr/local/include/{luaconf.h,lauxlib.h,lua.hpp,lualib.h,lua.h}
 	@echo "Cleanup complete."
+
+# 清理 zinit 缓存
+clean_zinit_cache:
+	@echo "Cleaning zinit cache..."
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.aliases.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.funcs.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.git.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.proxy.zsh"
+	@echo "Zinit cache cleaned."
 
 # =================================================================
 # ===================== 基础设置 =================================
@@ -426,4 +435,5 @@ help:
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
-        install_tmux_plugin_manager fix_submodules install_fy install_mermaid_cli
+        install_tmux_plugin_manager fix_submodules install_fy install_mermaid_cli \
+        clean_zinit_cache
