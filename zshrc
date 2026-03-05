@@ -36,9 +36,6 @@ export CLASSPATH=.:$JAVA_HOME/lib[1,3,5](@ref)
 # 设置 Qwen 环境变量
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 export OPENAI_MODEL="qwen3-coder-plus"
-
-
-# 设置 Homebrew 环境变量
 export HOMEBREW_API_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles"
 export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.ustc.edu.cn/brew.git"
@@ -49,27 +46,10 @@ export HOMEBREW_FORCE_BREWED_CURL=1
 
 # dotnet cnf, 临时的
 export DOTNET_ROOT="/usr/local/share/dotnet"
-export DOTNET_TOOLS="/users/maxiongmiao/.dotnet/tools"
+export DOTNET_TOOLS="$HOME/.dotnet/tools"
 export PATH=$PATH:$DOTNET_TOOLS
 
-# deepseek anthropic cnf
-# export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-# export ANTHROPIC_AUTH_TOKEN=${DEEPSEEK_API_KEY}
-# export ANTHROPIC_MODEL=deepseek-chat
-# export ANTHROPIC_SMALL_FAST_MODEL=deepseek-chat
-
-# gaccode claude cnf
-# export ANTHROPIC_BASE_URL=https://gaccode.com/claudecode
-# export ANTHROPIC_API_KEY=${GAC_CLAUDE_API_KEY}
-
-# bigmodel api key 智普大模型, 请用原版 claude
-# export ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/anthropic
-# export ANTHROPIC_AUTH_TOKEN=${BIG_MODEL_API_KEY}
-
-
-
-
-# 临时禁用 zinit，使用基本的 zsh 配置
+# API keys and sensitive configs are in ~/.zsh_private (see .zsh_private.example)
 if [[ -f ~/.local/share/zinit/zinit.git/zinit.zsh ]]; then
   source ~/.local/share/zinit/zinit.git/zinit.zsh
 #   
