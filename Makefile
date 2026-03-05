@@ -333,6 +333,32 @@ install_fy:
 		echo "Skipping fy installation."; \
 	fi
 
+# 安装 mermaid-cli (用于生成架构图)
+install_mermaid_cli:
+	@if command -v mmdc >/dev/null 2>&1; then \
+		echo "mermaid-cli already installed, skipping..."; \
+	else \
+		echo "Installing mermaid-cli..."; \
+		echo "registry=https://registry.npmmirror.com" > ~/.npmrc; \
+		echo "puppeteer_skip_chromium_download=true" >> ~/.npmrc; \
+		if ! command -v yarn >/dev/null 2>&1; then \
+			echo "Installing yarn..."; \
+			npm install -g yarn; \
+		fi; \
+		yarn global add @mermaid-js/mermaid-cli@8.14.0; \
+		if ! grep -q "yarn global bin" ~/.zshrc; then \
+			echo 'export PATH="$$(yarn global bin):$$PATH"' >> ~/.zshrc; \
+			echo "Added yarn global bin to PATH in ~/.zshrc"; \
+		fi; \
+		if ! grep -q "PUPPETEER_EXECUTABLE_PATH" ~/.zshrc; then \
+			echo 'export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"' >> ~/.zshrc; \
+			echo "Added Chrome path to ~/.zshrc"; \
+		fi; \
+		echo "mermaid-cli installed successfully!"; \
+		echo "Usage: mmdc -i input.md -o output.svg"; \
+		echo "Note: Restart terminal or run 'source ~/.zshrc' to use mmdc command"; \
+	fi
+
 # =================================================================
 # ===================== 帮助信息 =================================
 # =================================================================
@@ -393,10 +419,11 @@ help:
 	@echo ""
 	@echo "$(BLUE)$(BOLD)系统工具安装:$(RESET)"
 	@echo "  $(GREEN)install_fy$(RESET)        - Install fy command to system path (if exists)"
+	@echo "  $(GREEN)install_mermaid_cli$(RESET) - Install mermaid-cli for generating diagrams"
 
 # 声明伪目标（不创建实际文件的目标）
 .PHONY: all clean install check_deps bundle bundle_dump create_dirs create_symlinks \
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
-        install_tmux_plugin_manager fix_submodules install_fy
+        install_tmux_plugin_manager fix_submodules install_fy install_mermaid_cli

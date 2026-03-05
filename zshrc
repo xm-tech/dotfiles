@@ -1,5 +1,5 @@
-# Amazon Q pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh"
+# Kiro CLI pre block. Keep at the top of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
 # 设置 FUNCNEST 以避免嵌套函数调用过深的问题
 FUNCNEST=500
 
@@ -59,8 +59,13 @@ export PATH=$PATH:$DOTNET_TOOLS
 # export ANTHROPIC_SMALL_FAST_MODEL=deepseek-chat
 
 # gaccode claude cnf
-export ANTHROPIC_BASE_URL=https://gaccode.com/claudecode
-export ANTHROPIC_API_KEY=${GAC_CLAUDE_API_KEY}
+# export ANTHROPIC_BASE_URL=https://gaccode.com/claudecode
+# export ANTHROPIC_API_KEY=${GAC_CLAUDE_API_KEY}
+
+# bigmodel api key 智普大模型, 请用原版 claude
+# export ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/anthropic
+# export ANTHROPIC_AUTH_TOKEN=${BIG_MODEL_API_KEY}
+
 
 
 
@@ -135,7 +140,8 @@ fi
 # zprof
 
 # Conda initialization has been moved to funcs.zsh
-# Use the conda_init function when you need conda
+# Use the conda_init function when you need condaexport PATH="$(yarn global bin):$PATH"
+export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-# Amazon Q post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh"
+# Kiro CLI post block. Keep at the bottom of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
