@@ -31,7 +31,7 @@ export PATH=$PATH:$GOPATH/bin
 # 设置Java环境变量
 export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
 export PATH=$PATH:$JAVA_HOME/bin
-export CLASSPATH=.:$JAVA_HOME/lib[1,3,5](@ref)
+export CLASSPATH=.:$JAVA_HOME/lib
 
 # 设置 Qwen 环境变量
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
