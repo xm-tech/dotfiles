@@ -6,11 +6,11 @@
   // 启用预选功能，与noselect配合使用，确保始终有一个项目被选中
   "suggest.enablePreselect": true,
   // 补全请求的超时时间(毫秒)，平衡性能和响应性
-  "suggest.timeout": 2000,
+  "suggest.timeout": 1000,
   // 触发补全的最小字符数，减少不必要的补全弹出
   "suggest.minTriggerInputLength": 2,
   // 显示的最大补全项数量，限制可提高性能并减少视觉干扰
-  "suggest.maxCompleteItemCount": 10,
+  "suggest.maxCompleteItemCount": 15,
   // 进入插入模式后自动触发补全，提高编码效率
   "suggest.triggerAfterInsertEnter": true,
   // 在补全菜单中显示的代码片段指示符号
