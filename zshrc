@@ -137,8 +137,7 @@ fi
 # 保留 zprof 以便查看优化效果
 # zprof
 
-# Conda initialization has been moved to funcs.zsh
-# Use the conda_init function when you need condaexport PATH="$(yarn global bin):$PATH"
+export PATH="$(yarn global bin):$PATH"
 export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # Kiro CLI post block. Keep at the bottom of this file.
