@@ -179,8 +179,10 @@ alias myserver="ssh user@server"
 
 ## 📚 相关文档
 
-- [Vim 性能优化指南](AmazonQ.md)
-- [Makefile 命令详解](Makefile) - 运行 `make help`
+- [故障排查指南](docs/troubleshooting.md) - 常见问题解决方案
+- [Vim 性能优化指南](AmazonQ.md) - Vim 性能调优详解
+- [依赖检查](scripts/check_deps.sh) - 运行 `./scripts/check_deps.sh` 检查依赖
+- [Makefile 命令详解](Makefile) - 运行 `make help` 查看所有命令
 
 ## 🤝 贡献
 
