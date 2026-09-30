@@ -122,13 +122,16 @@ dotfiles/
 │   └── logging.vim       # 日志
 ├── zshrc                 # Zsh 主配置
 ├── aliases.zsh           # 别名定义
-├── funcs.zsh             # 函数定义
+├── funcs.zsh             # 函数定义（含 K8s 函数）
 ├── git.zsh               # Git 配置
 ├── proxy.zsh             # 代理管理
+├── android.zsh           # Android SDK 环境与工具函数
 ├── zinit-load.zsh        # Zinit 插件
 ├── tmux.conf             # Tmux 配置
 ├── coc-settings.json     # coc.nvim 配置
 ├── starship.toml         # 提示符配置
+├── scripts/              # 依赖检查 / 语法检查 / 性能基准脚本
+├── notes/                # 个人笔记与 demo（非配置类内容）
 ├── Makefile              # 自动化脚本
 └── Brewfile              # Homebrew 包列表
 ```

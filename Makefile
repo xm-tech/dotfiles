@@ -11,7 +11,7 @@ BACKUP_DIR := $(HOME_DIR)/.dotfiles_backup/$(shell date +%Y%m%d_%H%M%S)
 # 需要在主目录创建符号链接的文件列表
 # 移除了gitconfig, fzf-git.sh和z.lua，因为它们有特殊处理方式
 DOT_FILES := vimrc bashrc zshrc tmux.conf tigrc aliases.zsh funcs.zsh \
-             git.zsh zinit-load.zsh proxy.zsh \
+             git.zsh zinit-load.zsh proxy.zsh android.zsh \
              cht.sh fix_gh_contribution.sh
 
 # 检查必要的命令是否存在
@@ -25,7 +25,7 @@ REQUIRED_COMMANDS := git curl vim nc
 all: install
 
 # 安装目标：创建目录、创建符号链接、设置git、创建hushlogin文件、安装TPM
-install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules fix_submodules install_fy
+install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules install_fy
 
 # 清理所有创建的符号链接
 clean: clean_vim_modular clean_zinit_cache
@@ -370,9 +370,9 @@ install_mermaid_cli:
 			npm install -g yarn; \
 		fi; \
 		yarn global add @mermaid-js/mermaid-cli@8.14.0; \
-		if ! grep -q "yarn global bin" ~/.zshrc; then \
-			echo 'export PATH="$$(yarn global bin):$$PATH"' >> ~/.zshrc; \
-			echo "Added yarn global bin to PATH in ~/.zshrc"; \
+		if ! grep -q "opt/homebrew/bin" ~/.zshrc; then \
+			echo 'export PATH="/opt/homebrew/bin:$$PATH"' >> ~/.zshrc; \
+			echo "Added homebrew bin to PATH in ~/.zshrc"; \
 		fi; \
 		if ! grep -q "PUPPETEER_EXECUTABLE_PATH" ~/.zshrc; then \
 			echo 'export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"' >> ~/.zshrc; \

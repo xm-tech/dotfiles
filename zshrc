@@ -15,14 +15,12 @@ export ZSH_AUTOSUGGEST_MANUAL_REBIND=1  # 减少重新绑定的频率
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20  # 限制处理的缓冲区大小
 export ZSH_AUTOSUGGEST_USE_ASYNC=1  # 确保使用异步模式
 
-# Amazon Q 预加载块
+# Kiro CLI 预加载块（原 Amazon Q）
 # 设置关键环境变量
 export GO111MODULE=on
 export GOPROXY=https://goproxy.cn,direct
-export GOPRIVATE=qwy.com
-export GOINSECURE=qwy.com
-export GONOSUMDB=qwy.com
-export GONOPROXY=qwy.com
+# 公司内部 Go 私有仓库配置（GOPRIVATE/GOINSECURE/GONOSUMDB/GONOPROXY）
+# 已移至 ~/.zsh_private，避免在公开仓库暴露内部域名
 
 
 export GOPATH=$HOME/go
@@ -35,6 +33,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 if [[ -d "$JAVA_HOME/lib" ]]; then
   export CLASSPATH=.:$JAVA_HOME/lib/*.jar
 fi
+
+# Android SDK (brew install --cask android-commandlinetools)
+# ANDROID_HOME / PATH / sdk() 等函数都在 ~/.android.zsh，见 dotfiles/android.zsh
+[[ -f ~/.android.zsh ]] && source ~/.android.zsh
 
 # 设置 Qwen 环境变量
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -64,27 +66,27 @@ fi
 # 使用 once 标志避免重复加载
 
 # 优化 zsh 内置功能
-{
-  # 减少历史记录的处理开销
-  HISTSIZE=5000
-  SAVEHIST=5000
-  setopt HIST_EXPIRE_DUPS_FIRST
-  setopt HIST_IGNORE_ALL_DUPS
-  setopt HIST_FIND_NO_DUPS
-  setopt HIST_SAVE_NO_DUPS
-  
-  # 减少目录堆栈的开销
-  DIRSTACKSIZE=5
-  setopt AUTO_PUSHD
-  setopt PUSHD_IGNORE_DUPS
-  setopt PUSHD_SILENT
-} &!
+# 注意：不能用 { ... } &! 后台执行——子 shell 中的设置不会影响当前 shell
+# 减少历史记录的处理开销
+HISTSIZE=5000
+SAVEHIST=5000
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_FIND_NO_DUPS
+setopt HIST_SAVE_NO_DUPS
 
-# Amazon Q 后加载块
+# 减少目录堆栈的开销
+DIRSTACKSIZE=5
+setopt AUTO_PUSHD
+setopt PUSHD_IGNORE_DUPS
+setopt PUSHD_SILENT
+
+# Kiro CLI 后加载块
 # 保留 zprof 以便查看优化效果
 # zprof
 
-export PATH="$(yarn global bin):$PATH"
+# yarn global bin 的实际路径（硬编码避免每次启动 fork yarn 进程，拖慢启动）
+export PATH="/opt/homebrew/bin:$PATH"
 export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # z.lua 加载 - 放在末尾确保其他配置已加载
@@ -95,3 +97,6 @@ fi
 
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+
+# kimi-code
+export PATH="/Users/maxiongmiao/.kimi-code/bin:$PATH"

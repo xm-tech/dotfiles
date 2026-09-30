@@ -29,8 +29,12 @@ let s:log_level_names = ['OFF', 'ERROR', 'WARN', 'INFO', 'DEBUG']
 " 确保日志文件可写
 function! s:EnsureLogFileWritable()
   if filewritable(g:vim_log_file) != 1
-    " 尝试创建文件
-    call writefile([''], g:vim_log_file)
+    " 尝试创建文件（静默处理失败，避免 E482 错误消息在 -es 批处理模式下导致非零退出码）
+    try
+      call writefile([''], g:vim_log_file)
+    catch
+      " 忽略创建失败（如目录无权限），由下面的检查统一处理
+    endtry
     if filewritable(g:vim_log_file) != 1
       let g:vim_log_level = 0  " 禁用日志
       echom "警告: 无法写入日志文件，日志系统已禁用"

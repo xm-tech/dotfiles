@@ -26,6 +26,7 @@ shell_files=(
     "git.zsh"
     "proxy.zsh"
     "zinit-load.zsh"
+    "android.zsh"
 )
 
 for file in "${shell_files[@]}"; do
@@ -49,12 +50,13 @@ echo "检查 Vim 配置语法..."
 echo "----------------------------------------"
 
 # 只检查主配置文件，模块文件会被主配置加载
+# -i NONE: 跳过 viminfo 读写，避免在无 HOME 写权限的环境（CI/沙箱）下误报
 if [ -f "vimrc" ]; then
-    if vim -u NONE -es -c "source vimrc" -c "quit" 2>/dev/null; then
+    if vim -u NONE -i NONE -es -c "source vimrc" -c "quit" 2>/dev/null; then
         echo -e "${GREEN}✓${NC} vimrc (包含所有模块)"
     else
         echo -e "${RED}✗${NC} vimrc - 语法错误"
-        vim -u NONE -es -c "source vimrc" -c "quit" 2>&1 | head -5
+        vim -u NONE -i NONE -es -c "source vimrc" -c "quit" 2>&1 | head -5
         ((errors++))
     fi
 else
