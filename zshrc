@@ -38,6 +38,9 @@ fi
 # ANDROID_HOME / PATH / sdk() 等函数都在 ~/.android.zsh，见 dotfiles/android.zsh
 [[ -f ~/.android.zsh ]] && source ~/.android.zsh
 
+# Draw Things CLI 模型目录（draw-things-cli 优先级：--models-dir > DRAWTHINGS_MODELS_DIR > 默认容器目录）
+export DRAWTHINGS_MODELS_DIR="$HOME/dt-models"
+
 # 设置 Qwen 环境变量
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 export OPENAI_MODEL="qwen3-coder-plus"
@@ -48,6 +51,12 @@ export HOMEBREW_CORE_GIT_REMOTE="https://mirrors.ustc.edu.cn/homebrew-core.git"
 export HOMEBREW_PIP_INDEX_URL="https://pypi.mirrors.ustc.edu.cn/simple"
 export HOMEBREW_INSTALL_FROM_API=1
 export HOMEBREW_FORCE_BREWED_CURL=1
+# 关掉 brew 命令前的自动更新 (install/outdated/upgrade/bundle/tap 不再先跑 brew update,
+# 也不再刷新 API 元数据)。注意 brew 的 shell 层只判断"非空", 所以 =0/=false 照样跳过,
+# 想临时放行必须 unset: `env -u HOMEBREW_NO_AUTO_UPDATE brew install ...`
+# (Ruby 层把 0/false/no/off 当作关闭, 因此 =0 只会恢复 API 元数据刷新, 不会跑 brew update)
+# 想保留自动更新只降频, 改用: export HOMEBREW_API_AUTO_UPDATE_SECS=86400
+export HOMEBREW_NO_AUTO_UPDATE=1
 
 # dotnet cnf, 临时的
 export DOTNET_ROOT="/usr/local/share/dotnet"
