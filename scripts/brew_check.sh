@@ -42,7 +42,7 @@ print_missing() {
   local kind=$1 list=$2
   [ -z "$list" ] && return 0
   echo "缺少 $kind:"
-  echo "$list" | sed 's/^/  - /'
+  printf '%s\n' "$list" | sed '/^$/d; s/^/  - /'
   fail=1
 }
 
