@@ -38,9 +38,9 @@ make bundle
 # 3. 部署配置文件
 make install
 
-# 4. 配置私有信息（API keys 等）
-cp .zsh_private.example ~/.zsh_private
-vim ~/.zsh_private  # 填入你的私有配置
+# 4. 创建私有配置文件（不入库）
+touch ~/.zsh_private && chmod 600 ~/.zsh_private
+vim ~/.zsh_private  # 填入私有配置，例如：export XXX_API_KEY="..."
 
 # 5. 重启终端或重新加载
 source ~/.zshrc

@@ -60,7 +60,7 @@ export DOTNET_ROOT="/usr/local/share/dotnet"
 export DOTNET_TOOLS="$HOME/.dotnet/tools"
 export PATH=$PATH:$DOTNET_TOOLS
 
-# API keys and sensitive configs are in ~/.zsh_private (see .zsh_private.example)
+# API keys and sensitive configs are in ~/.zsh_private (NOT tracked by git)
 if [[ -f ~/.local/share/zinit/zinit.git/zinit.zsh ]]; then
   source ~/.local/share/zinit/zinit.git/zinit.zsh
 #   
