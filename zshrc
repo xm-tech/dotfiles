@@ -1,6 +1,10 @@
 # 设置 FUNCNEST 以避免嵌套函数调用过深的问题
 FUNCNEST=500
 
+# PATH/fpath 自动去重（保持首次出现的位置）：避免嵌套 shell、重复 prepend
+# 以及 ~/.zprofile 的 brew shellenv 与下方 zshrc 再次添加导致 PATH 不断膨胀
+typeset -U path fpath cdpath
+
 # 启用 zprof 性能分析
 # zmodload zsh/zprof
 #
@@ -102,3 +106,7 @@ fi
 
 # kimi-code
 export PATH="/Users/maxiongmiao/.kimi-code/bin:$PATH"
+
+# PATH 最终去重：`export PATH=...` 的赋值不经过 path 数组的唯一化规则，
+# 因此上面各种 prepend 可能重复；在末尾统一收敛一次（保留首次出现的位置）
+path=($path)
