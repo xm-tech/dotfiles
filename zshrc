@@ -1,5 +1,3 @@
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
 # 设置 FUNCNEST 以避免嵌套函数调用过深的问题
 FUNCNEST=500
 
@@ -15,7 +13,6 @@ export ZSH_AUTOSUGGEST_MANUAL_REBIND=1  # 减少重新绑定的频率
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20  # 限制处理的缓冲区大小
 export ZSH_AUTOSUGGEST_USE_ASYNC=1  # 确保使用异步模式
 
-# Kiro CLI 预加载块（原 Amazon Q）
 # 设置关键环境变量
 export GO111MODULE=on
 export GOPROXY=https://goproxy.cn,direct
@@ -90,7 +87,6 @@ setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
 setopt PUSHD_SILENT
 
-# Kiro CLI 后加载块
 # 保留 zprof 以便查看优化效果
 # zprof
 
@@ -103,9 +99,6 @@ export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS
 if [[ -f ~/.z.lua ]]; then
   eval "$(lua ~/.z.lua --init zsh once enhanced)"
 fi
-
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
 
 # kimi-code
 export PATH="/Users/maxiongmiao/.kimi-code/bin:$PATH"
