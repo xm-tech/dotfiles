@@ -7,6 +7,8 @@ DOTFILES := $(CURDIR)
 HOME_DIR := $(HOME)
 CONFIG_DIR := $(HOME_DIR)/.config
 BACKUP_DIR := $(HOME_DIR)/.dotfiles_backup/$(shell date +%Y%m%d_%H%M%S)
+BREWFILE := $(DOTFILES)/Brewfile
+BREWFILE_GO := $(DOTFILES)/Brewfile.go
 
 # 需要在主目录创建符号链接的文件列表
 # 移除了gitconfig, fzf-git.sh和z.lua，因为它们有特殊处理方式
@@ -319,15 +321,28 @@ fix_ghusercontent:
 # ===================== Homebrew 包管理 ===========================
 # =================================================================
 
-# 导出Homebrew包列表
+# 导出Homebrew包列表（自动拆分为 Brewfile 与 Brewfile.go）
 bundle_dump:
-	@echo "Dumping Homebrew packages to Brewfile..."
-	brew bundle dump --force
+	@echo "Dumping Homebrew packages..."
+	@bash $(DOTFILES)/scripts/brew_dump.sh
 
-# 安装Homebrew包
+# 安装 Brewfile 中的 tap/brew/cask/vscode 包（不升级已安装版本）
 bundle:
 	@echo "Installing packages from Brewfile..."
-	brew bundle || { echo "Error installing packages"; exit 1; }
+	@brew bundle install --no-upgrade --file $(BREWFILE)
+
+# 安装 Brewfile.go 中的 go 工具（需要联网访问 proxy.golang.org）
+bundle_go:
+	@echo "Installing go tools from Brewfile.go..."
+	@brew bundle install --no-upgrade --file $(BREWFILE_GO)
+
+# 一次安装全部（Brewfile + Brewfile.go）
+bundle_all: bundle bundle_go
+
+# 检查 Brewfile 与实机差异（只查缺包，不联网、不看版本）
+bundle_check:
+	@echo "Checking installed packages against Brewfile..."
+	@bash $(DOTFILES)/scripts/brew_check.sh
 
 # =================================================================
 # ===================== 系统工具安装 ===============================
@@ -443,14 +458,17 @@ help:
 	@echo ""
 	@echo "$(BLUE)$(BOLD)Homebrew 包管理:$(RESET)"
 	@echo "  $(GREEN)bundle$(RESET)            - Install packages from Brewfile"
-	@echo "  $(GREEN)bundle_dump$(RESET)       - Export Homebrew packages to Brewfile"
+	@echo "  $(GREEN)bundle_go$(RESET)         - Install go tools from Brewfile.go"
+	@echo "  $(GREEN)bundle_all$(RESET)        - Install Brewfile + Brewfile.go"
+	@echo "  $(GREEN)bundle_check$(RESET)      - Check Brewfile against installed packages (offline)"
+	@echo "  $(GREEN)bundle_dump$(RESET)       - Dump installed packages into Brewfile/Brewfile.go"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)系统工具安装:$(RESET)"
 	@echo "  $(GREEN)install_fy$(RESET)        - Install fy command to system path (if exists)"
 	@echo "  $(GREEN)install_mermaid_cli$(RESET) - Install mermaid-cli for generating diagrams"
 
 # 声明伪目标（不创建实际文件的目标）
-.PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_dump create_dirs create_symlinks \
+.PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_go bundle_all bundle_check bundle_dump create_dirs create_symlinks \
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \

@@ -1,0 +1,20 @@
+# go install 工具（由 brew bundle 调用 go install 安装）
+# 单独安装：make bundle_go；全部安装：make bundle_all
+
+go "github.com/davidrjenni/reftools/cmd/fillstruct"
+go "github.com/fatih/gomodifytags"
+go "github.com/fatih/motion"
+go "github.com/fzipp/gocyclo/cmd/gocyclo"
+go "github.com/go-delve/delve/cmd/dlv"
+go "github.com/josharian/impl"
+go "github.com/jstemmer/gotags"
+go "github.com/kisielk/errcheck"
+go "github.com/klauspost/asmfmt/cmd/asmfmt"
+go "github.com/koron/iferr"
+go "github.com/mgechev/revive"
+go "github.com/rogpeppe/godef"
+go "golang.org/x/tools/cmd/goimports"
+go "golang.org/x/tools/gopls"
+go "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
+go "google.golang.org/protobuf/cmd/protoc-gen-go"
+go "honnef.co/go/tools/cmd/staticcheck"

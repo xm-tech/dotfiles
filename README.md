@@ -33,7 +33,7 @@ git clone https://github.com/xm-tech/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
 # 2. 安装 Homebrew 依赖（可选）
-make bundle
+make bundle_all   # Brewfile（brew/cask/vscode）+ Brewfile.go（go 工具）
 
 # 3. 部署配置文件
 make install
@@ -49,11 +49,11 @@ source ~/.zshrc
 ### 旧机器迁移
 
 ```bash
-# 导出当前 Homebrew 包列表
+# 导出当前 Homebrew 包列表（自动拆分 Brewfile / Brewfile.go）
 make bundle_dump
 
 # 提交并推送到远程仓库
-git add Brewfile
+git add Brewfile Brewfile.go
 git commit -m "update: Brewfile"
 git push
 ```
@@ -103,8 +103,11 @@ kubelogin <namespace> <pod>  # 登录容器
 make install              # 安装所有配置
 make clean                # 清理符号链接和缓存
 make clean all            # 完全重装
-make bundle               # 安装 Homebrew 包
-make bundle_dump          # 导出 Homebrew 包列表
+make bundle               # 安装 Brewfile（brew/cask/vscode）
+make bundle_go            # 安装 Brewfile.go 中的 go 工具
+make bundle_all           # 两者都装
+make bundle_check         # 离线对比 Brewfile 与实机，列出缺什么
+make bundle_dump          # 导出 Homebrew 包列表（拆分到 Brewfile / Brewfile.go）
 make clean_zinit_cache    # 清理 Zinit 缓存
 make help                 # 查看所有命令
 ```
@@ -133,10 +136,11 @@ dotfiles/
 ├── tmux.conf             # Tmux 配置
 ├── coc-settings.json     # coc.nvim 配置
 ├── starship.toml         # 提示符配置
-├── scripts/              # 依赖检查 / 语法检查 / 性能基准脚本
+├── scripts/              # 依赖检查 / 语法检查 / 性能基准 / Brewfile 对比
 ├── notes/                # 个人笔记与 demo（非配置类内容）
 ├── Makefile              # 自动化脚本
-└── Brewfile              # Homebrew 包列表
+├── Brewfile              # Homebrew 包清单（brew/cask/tap/vscode）
+└── Brewfile.go           # go 工具清单（go install，单独安装）
 ```
 
 ## 🐛 故障排查
