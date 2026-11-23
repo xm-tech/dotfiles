@@ -121,12 +121,14 @@ dotfiles/
 │   ├── statusline.vim    # 状态栏
 │   └── logging.vim       # 日志
 ├── zshrc                 # Zsh 主配置
+├── zprofile              # 登录 shell（brew shellenv）
 ├── aliases.zsh           # 别名定义
 ├── funcs.zsh             # 函数定义（含 K8s 函数）
 ├── git.zsh               # Git 配置
 ├── proxy.zsh             # 代理管理
 ├── android.zsh           # Android SDK 环境与工具函数
 ├── zinit-load.zsh        # Zinit 插件
+├── gitconfig-xm-tech     # 链接为 ~/.gitconfig（私有 URL 放 ~/.gitconfig_private）
 ├── tmux.conf             # Tmux 配置
 ├── coc-settings.json     # coc.nvim 配置
 ├── starship.toml         # 提示符配置
@@ -142,7 +144,7 @@ dotfiles/
 
 1. 按 `<leader>tp` 切换到 Heavy 模式
 2. 使用 `lvim` 或 `pvim` 启动
-3. 查看 [AmazonQ.md](AmazonQ.md) 性能优化指南
+3. 查看 [故障排查指南](docs/troubleshooting.md#vim-相关问题) 的 Vim 章节
 
 ### Zsh 启动慢
 
@@ -171,6 +173,20 @@ export MY_API_KEY="xxx"
 
 # 私有别名
 alias myserver="ssh user@server"
+
+# Qwen 兼容端点（不要全局改 OPENAI_*，会覆盖官方 key 的默认端点）
+export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+export OPENAI_MODEL="qwen3-coder-plus"
+```
+
+### 私有 Git 配置
+
+公司内部仓库地址等机器相关配置写 `~/.gitconfig_private`（不会被 git 追踪），
+`gitconfig-xm-tech` 已通过 `[include]` 引入：
+
+```ini
+[url "http://git.internal.example.com:10888/"]
+    insteadOf = http://git.internal.example.com/
 ```
 
 ### 修改 Vim 配置
@@ -183,7 +199,7 @@ alias myserver="ssh user@server"
 ## 📚 相关文档
 
 - [故障排查指南](docs/troubleshooting.md) - 常见问题解决方案
-- [Vim 性能优化指南](AmazonQ.md) - Vim 性能调优详解
+- [Vim 配置与快捷键](vimrc) - 入口配置与模块说明
 - [依赖检查](scripts/check_deps.sh) - 运行 `./scripts/check_deps.sh` 检查依赖
 - [Makefile 命令详解](Makefile) - 运行 `make help` 查看所有命令
 

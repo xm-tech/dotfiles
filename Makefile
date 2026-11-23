@@ -3,16 +3,19 @@
 # =================================================================
 
 # 定义通用变量
-DOTFILES := $(PWD)
+DOTFILES := $(CURDIR)
 HOME_DIR := $(HOME)
 CONFIG_DIR := $(HOME_DIR)/.config
 BACKUP_DIR := $(HOME_DIR)/.dotfiles_backup/$(shell date +%Y%m%d_%H%M%S)
 
 # 需要在主目录创建符号链接的文件列表
 # 移除了gitconfig, fzf-git.sh和z.lua，因为它们有特殊处理方式
-DOT_FILES := vimrc bashrc zshrc tmux.conf tigrc aliases.zsh funcs.zsh \
+DOT_FILES := vimrc bashrc zshrc zprofile tmux.conf tigrc aliases.zsh funcs.zsh \
              git.zsh zinit-load.zsh proxy.zsh android.zsh \
              cht.sh fix_gh_contribution.sh
+
+# zinit 把 ~/.aliases.zsh 等缓存为 $HOME 路径转换后的目录名，如 /Users/x -> Users--x
+ZINIT_SNIPPET_USER := $(shell echo $$HOME | sed 's|^/||; s|/|--|g')
 
 # 检查必要的命令是否存在
 REQUIRED_COMMANDS := git curl vim nc
@@ -25,7 +28,9 @@ REQUIRED_COMMANDS := git curl vim nc
 all: install
 
 # 安装目标：创建目录、创建符号链接、设置git、创建hushlogin文件、安装TPM
-install: check_deps create_dirs create_symlinks git_setup create_hushlogin setup_vim_modular install_tmux_plugin_manager fix_submodules install_fy
+install: check_deps create_dirs git_setup create_symlinks create_hushlogin \
+         install_zinit init_starship install_vim_plug setup_vim_modular \
+         install_tmux_plugin_manager fix_submodules install_fy
 
 # 清理所有创建的符号链接
 clean: clean_vim_modular clean_zinit_cache
@@ -52,10 +57,10 @@ clean: clean_vim_modular clean_zinit_cache
 # 清理 zinit 缓存
 clean_zinit_cache:
 	@echo "Cleaning zinit cache..."
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.aliases.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.funcs.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.git.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/Users--maxiongmiao/.proxy.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.aliases.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.funcs.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.git.zsh"
+	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.proxy.zsh"
 	@echo "Zinit cache cleaned."
 
 # =================================================================
@@ -78,7 +83,7 @@ create_dirs:
 	mkdir -p $(HOME_DIR)/.vim/autoload
 	mkdir -p $(CONFIG_DIR)
 	mkdir -p $(BACKUP_DIR)
-	# cp -rf $(DOTFILES)/plugin/* $(HOME_DIR)/.vim/plugin/
+	# 注意：plugin/ 是复制而非符号链接，改动 plugin/ 后需重新执行 make install（或 make setup_vim_modular）
 	rsync -avz --progress --delete $(DOTFILES)/plugin/* ~/.vim/plugin/
 
 # 创建hushlogin文件（用于禁止登录信息显示）
@@ -162,7 +167,6 @@ special_symlinks:
 # 设置git配置
 git_setup:
 	@echo "Setting up git configuration..."
-	git submodule update --init --recursive || { echo "Error updating git submodules"; exit 1; }
 	git config --global --unset-all commit.template || true
 	git config --global commit.template "$(DOTFILES)/git.commit.template"
 	git config --global --unset-all core.editor || true
