@@ -32,10 +32,10 @@ macOS 系统（其他系统需手动安装依赖）
 git clone https://github.com/xm-tech/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-# 2. 安装 Homebrew 依赖（可选）
+# 2. 安装 Homebrew 依赖（make install 会自动执行，可先手动跑或跳过）
 make bundle_all   # Brewfile（brew/cask/vscode）+ Brewfile.go（go 工具）
 
-# 3. 部署配置文件
+# 3. 部署配置文件（默认自动安装 Homebrew 依赖；SKIP_BREW=1 可跳过）
 make install
 
 # 4. 创建私有配置文件（不入库）
@@ -100,7 +100,8 @@ kubelogin <namespace> <pod>  # 登录容器
 ## 🔧 Makefile 命令
 
 ```bash
-make install              # 安装所有配置
+make install              # 安装所有配置（自动安装 Homebrew 依赖）
+make install SKIP_BREW=1  # 跳过 Homebrew 安装，只部署配置
 make clean                # 清理符号链接和缓存
 make clean all            # 完全重装
 make bundle               # 安装 Brewfile（brew/cask/vscode）
@@ -108,6 +109,9 @@ make bundle_go            # 安装 Brewfile.go 中的 go 工具
 make bundle_all           # 两者都装
 make bundle_check         # 离线对比 Brewfile 与实机，列出缺什么
 make bundle_dump          # 导出 Homebrew 包列表（拆分到 Brewfile / Brewfile.go）
+make brew-upgrade         # 升级 formula / cask / go 工具
+make brew-cleanup         # 清理旧版本、缓存与不再依赖的包
+make brew-status          # 查看过期包、Brewfile 差异、可清理空间
 make clean_zinit_cache    # 清理 Zinit 缓存
 make help                 # 查看所有命令
 ```

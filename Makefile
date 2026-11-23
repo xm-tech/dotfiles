@@ -30,7 +30,7 @@ REQUIRED_COMMANDS := git curl vim nc
 all: install
 
 # 安装目标：创建目录、创建符号链接、设置git、创建hushlogin文件、安装TPM
-install: check_deps create_dirs git_setup create_symlinks create_hushlogin \
+install: brew_bundle check_deps create_dirs git_setup create_symlinks create_hushlogin \
          install_zinit init_starship install_vim_plug setup_vim_modular \
          install_tmux_plugin_manager fix_submodules install_fy
 
@@ -344,6 +344,44 @@ bundle_check:
 	@echo "Checking installed packages against Brewfile..."
 	@bash $(DOTFILES)/scripts/brew_check.sh
 
+# install 的依赖：默认自动安装 Brewfile + Brewfile.go；SKIP_BREW=1 可跳过
+brew_bundle:
+ifeq ($(SKIP_BREW),1)
+	@echo "SKIP_BREW=1: skipping Homebrew packages"
+else
+	@$(MAKE) bundle_all
+endif
+
+# 升级 formula、cask 与 go 工具
+brew-upgrade:
+	@echo "Upgrading Homebrew formulae..."
+	@brew upgrade
+	@echo "Upgrading casks..."
+	@brew upgrade --cask
+	@echo "Upgrading go tools from Brewfile.go..."
+	@$(MAKE) bundle_go
+
+# 清理旧版本、缓存与不再依赖的包
+brew-cleanup:
+	@echo "Cleaning up old versions and cache..."
+	@brew cleanup -s
+	@echo "Removing unused dependencies..."
+	@brew autoremove
+
+# 查看 Homebrew 状态：版本、过期包、Brewfile 差异、可清理空间
+brew-status:
+	@echo "== Homebrew =="
+	@brew --version
+	@echo ""
+	@echo "== Outdated formulae / casks =="
+	@brew outdated || true
+	@echo ""
+	@echo "== Brewfile 与实机差异 =="
+	@bash $(DOTFILES)/scripts/brew_check.sh || true
+	@echo ""
+	@echo "== 可清理空间预估 =="
+	@brew cleanup -n 2>/dev/null | tail -n 5 || true
+
 # =================================================================
 # ===================== 系统工具安装 ===============================
 # =================================================================
@@ -462,13 +500,17 @@ help:
 	@echo "  $(GREEN)bundle_all$(RESET)        - Install Brewfile + Brewfile.go"
 	@echo "  $(GREEN)bundle_check$(RESET)      - Check Brewfile against installed packages (offline)"
 	@echo "  $(GREEN)bundle_dump$(RESET)       - Dump installed packages into Brewfile/Brewfile.go"
+	@echo "  $(GREEN)brew-upgrade$(RESET)      - Upgrade formulae, casks and go tools"
+	@echo "  $(GREEN)brew-cleanup$(RESET)      - Clean old versions/cache and unused deps"
+	@echo "  $(GREEN)brew-status$(RESET)       - Show outdated packages, Brewfile diff, cleanup estimate"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)系统工具安装:$(RESET)"
 	@echo "  $(GREEN)install_fy$(RESET)        - Install fy command to system path (if exists)"
 	@echo "  $(GREEN)install_mermaid_cli$(RESET) - Install mermaid-cli for generating diagrams"
 
 # 声明伪目标（不创建实际文件的目标）
-.PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_go bundle_all bundle_check bundle_dump create_dirs create_symlinks \
+.PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_go bundle_all bundle_check bundle_dump \
+        brew_bundle brew-upgrade brew-cleanup brew-status create_dirs create_symlinks \
         dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
         install_vim_plug install_zinit init_starship \
         reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
