@@ -12,17 +12,11 @@ typeset -U path fpath cdpath
 # 加载 zsh_private
 [[ -f ~/.zsh_private ]] && source ~/.zsh_private
 
-# 优化自动建议插件的性能
-export ZSH_AUTOSUGGEST_MANUAL_REBIND=1  # 减少重新绑定的频率
-export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20  # 限制处理的缓冲区大小
-export ZSH_AUTOSUGGEST_USE_ASYNC=1  # 确保使用异步模式
-
 # 设置关键环境变量
 export GO111MODULE=on
 export GOPROXY=https://goproxy.cn,direct
 # 公司内部 Go 私有仓库配置（GOPRIVATE/GOINSECURE/GONOSUMDB/GONOPROXY）
 # 已移至 ~/.zsh_private，避免在公开仓库暴露内部域名
-
 
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$PATH
@@ -42,9 +36,7 @@ fi
 # Draw Things CLI 模型目录（draw-things-cli 优先级：--models-dir > DRAWTHINGS_MODELS_DIR > 默认容器目录）
 export DRAWTHINGS_MODELS_DIR="$HOME/dt-models"
 
-# 设置 Qwen 环境变量
-export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
-export OPENAI_MODEL="qwen3-coder-plus"
+# Qwen 兼容端点与模型名已移至 ~/.zsh_private（避免全局覆盖 OPENAI_* 变量）
 export HOMEBREW_API_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles"
 export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.ustc.edu.cn/brew.git"
@@ -105,7 +97,7 @@ if [[ -f ~/.z.lua ]]; then
 fi
 
 # kimi-code
-export PATH="/Users/maxiongmiao/.kimi-code/bin:$PATH"
+export PATH="$HOME/.kimi-code/bin:$PATH"
 
 # PATH 最终去重：`export PATH=...` 的赋值不经过 path 数组的唯一化规则，
 # 因此上面各种 prepend 可能重复；在末尾统一收敛一次（保留首次出现的位置）

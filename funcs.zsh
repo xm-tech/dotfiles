@@ -99,17 +99,20 @@ function cht() {
 
 ## convert unixtime into datetimestr
 function u2t(){
-	time_util u2t $1
+	date -r "$1" "+%Y-%m-%d %H:%M:%S"
 }
 
 ## convert datetimestr into unixtime
 function t2u(){
-	time_util t2u $1
+	date -j -f "%Y-%m-%d %H:%M:%S" "$1" "+%s"
 }
 
 function zk(){
-	addr=$1
-	zkCli -server $addr
+	if ! command -v zkCli >/dev/null 2>&1; then
+		echo "zkCli 未安装，请先安装 zookeeper 客户端" >&2
+		return 1
+	fi
+	zkCli -server "$1"
 }
 
 function mtr(){

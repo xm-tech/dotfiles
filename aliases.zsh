@@ -33,7 +33,6 @@ alias gca='git commit --amend'
 alias ls='ls -GpF'
 alias l='ls -lh'
 alias ll='ls -alGpF'
-alias mvn-gen='sh ~/mvn-gen.sh'
 alias of='open -a Finder ./'
 alias run-help=man
 alias vi='vim -p'
