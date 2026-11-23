@@ -88,7 +88,6 @@ setopt PUSHD_SILENT
 
 # yarn global bin 的实际路径（硬编码避免每次启动 fork yarn 进程，拖慢启动）
 export PATH="/opt/homebrew/bin:$PATH"
-export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # z.lua 加载 - 放在末尾确保其他配置已加载
 # 使用 'once' 标志避免重复加载
