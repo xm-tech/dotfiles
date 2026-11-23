@@ -6,15 +6,11 @@ set nobackup
 set noswapfile
 set nowritebackup
 
-" Handle undofile settings - resolve conflict with basic.vim
-" Disable undofile for normal files, but keep it for read-only files
-if !&readonly && filewritable(expand("%"))
-  set noundofile
-else
-  if has('persistent_undo')
-    set undofile
-    set undodir=~/.cache/vim
-  endif
+" 持久化 undo：所有文件启用，undo 文件放在 ~/.cache/vim（由 make install 创建）
+" 注意：原实现依赖启动时的 expand("%") 判断，无参数启动时会误判，已移除
+if has('persistent_undo')
+  set undofile
+  set undodir=~/.cache/vim
 endif
 
 " Use a more efficient regex engine
@@ -27,15 +23,19 @@ else
   set updatetime=300
 endif
 
-" Disable syntax highlighting for large files
-autocmd BufWinEnter * if line2byte(line("$") + 1) > 500000 | syntax clear | endif
-
-" Disable certain plugins for large files
-autocmd BufReadPre * if getfsize(expand("%")) > 500000 | 
-      \ let b:coc_enabled = 0 |
-      \ set eventignore+=FileType |
-      \ setlocal noswapfile noundofile noloadplugins |
-      \ endif
+" 大文件优化：只对当前 buffer 生效
+" 注意：不要用全局 eventignore+=FileType，它会吞掉后续所有 buffer 的 FileType 事件
+augroup performance_large_file
+  autocmd!
+  autocmd BufReadPre * if getfsize(expand('%')) > 500000
+        \ | let b:large_file = 1
+        \ | let b:coc_enabled = 0
+        \ | setlocal noundofile nowritebackup
+        \ | endif
+  autocmd BufWinEnter * if get(b:, 'large_file', 0) && &syntax !=# 'OFF'
+        \ | setlocal syntax=OFF
+        \ | endif
+augroup END
 
 " Optimize syntax highlighting
 syntax sync minlines=64

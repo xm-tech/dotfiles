@@ -11,7 +11,7 @@ BACKUP_DIR := $(HOME_DIR)/.dotfiles_backup/$(shell date +%Y%m%d_%H%M%S)
 # 需要在主目录创建符号链接的文件列表
 # 移除了gitconfig, fzf-git.sh和z.lua，因为它们有特殊处理方式
 DOT_FILES := vimrc bashrc zshrc zprofile tmux.conf tigrc aliases.zsh funcs.zsh \
-             git.zsh zinit-load.zsh proxy.zsh android.zsh \
+             zinit-load.zsh proxy.zsh android.zsh \
              cht.sh fix_gh_contribution.sh
 
 # zinit 把 ~/.aliases.zsh 等缓存为 $HOME 路径转换后的目录名，如 /Users/x -> Users--x
@@ -59,7 +59,6 @@ clean_zinit_cache:
 	@echo "Cleaning zinit cache..."
 	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.aliases.zsh"
 	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.funcs.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.git.zsh"
 	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.proxy.zsh"
 	@echo "Zinit cache cleaned."
 
@@ -83,6 +82,7 @@ create_dirs:
 	mkdir -p $(HOME_DIR)/.vim/autoload
 	mkdir -p $(CONFIG_DIR)
 	mkdir -p $(BACKUP_DIR)
+	mkdir -p $(HOME_DIR)/.cache/vim
 	# 注意：plugin/ 是复制而非符号链接，改动 plugin/ 后需重新执行 make install（或 make setup_vim_modular）
 	rsync -avz --progress --delete $(DOTFILES)/plugin/* ~/.vim/plugin/
 

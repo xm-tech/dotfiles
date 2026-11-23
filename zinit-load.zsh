@@ -53,12 +53,6 @@ zinit ice wait'3' lucid atinit'
   zinit snippet ~/.funcs.zsh
 }
 
-[[ -f ~/.git.zsh ]] && {
-  zinit ice wait'2' lucid
-  zinit snippet ~/.git.zsh
-}
-
-
 # 加载代理 funcs 配置
 [[ -f ~/.proxy.zsh ]] && {
   zinit ice wait'2' lucid

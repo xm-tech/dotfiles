@@ -23,7 +23,6 @@ shell_files=(
     "zshrc"
     "aliases.zsh"
     "funcs.zsh"
-    "git.zsh"
     "proxy.zsh"
     "zinit-load.zsh"
     "android.zsh"

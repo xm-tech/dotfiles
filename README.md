@@ -68,6 +68,8 @@ git push
 | `<leader>em` | 紧急模式（严重卡顿时） |
 | `:LightMode` | 启用轻量模式 |
 
+> Leader 键为反斜杠 `\`，例如 `<leader>tp` 实际按 `\tp`。
+
 ### 特殊启动方式
 
 ```bash
@@ -124,7 +126,6 @@ dotfiles/
 ├── zprofile              # 登录 shell（brew shellenv）
 ├── aliases.zsh           # 别名定义
 ├── funcs.zsh             # 函数定义（含 K8s 函数）
-├── git.zsh               # Git 配置
 ├── proxy.zsh             # 代理管理
 ├── android.zsh           # Android SDK 环境与工具函数
 ├── zinit-load.zsh        # Zinit 插件
