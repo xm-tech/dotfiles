@@ -466,7 +466,7 @@ cat /tmp/vim.log
 如果以上方法都无法解决问题：
 
 1. 查看 [README.md](../README.md) 了解基本用法
-2. 查看 [AmazonQ.md](../AmazonQ.md) 了解性能优化
+2. 查看 [Vim 配置与快捷键](../vimrc) 了解配置结构
 3. 提交 Issue 到 GitHub 仓库
 4. 检查相关工具的官方文档
 
