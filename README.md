@@ -102,7 +102,7 @@ kubelogin <namespace> <pod>  # 登录容器
 ```bash
 make install              # 安装所有配置（自动安装 Homebrew 依赖）
 make install SKIP_BREW=1  # 跳过 Homebrew 安装，只部署配置
-make clean                # 清理符号链接和缓存
+make clean                # 清理符号链接、Zinit 缓存与 Vim 日志
 make clean all            # 完全重装
 make bundle               # 安装 Brewfile（brew/cask/vscode）
 make bundle_go            # 安装 Brewfile.go 中的 go 工具
@@ -113,8 +113,14 @@ make brew-upgrade         # 升级 formula / cask / go 工具
 make brew-cleanup         # 清理旧版本、缓存与不再依赖的包
 make brew-status          # 查看过期包、Brewfile 差异、可清理空间
 make clean_zinit_cache    # 清理 Zinit 缓存
+make check_syntax         # 检查 shell/vim/tmux 配置语法
+make benchmark            # 启动性能基准测试
 make help                 # 查看所有命令
 ```
+
+> `brew bundle check` 会把「已安装但版本旧」的包也算作不满足；本仓库的
+> `make bundle_check` 只检查缺包。版本过旧请用 `make brew-status` 查看、
+> `make brew-upgrade` 升级。
 
 ## 📁 项目结构
 
@@ -129,6 +135,7 @@ dotfiles/
 │   ├── filetypes.vim     # 文件类型
 │   ├── statusline.vim    # 状态栏
 │   └── logging.vim       # 日志
+├── vim/plugin/init/      # plugin/init 脚本（rsync 到 ~/.vim/plugin）
 ├── zshrc                 # Zsh 主配置
 ├── zprofile              # 登录 shell（brew shellenv）
 ├── aliases.zsh           # 别名定义
@@ -137,14 +144,23 @@ dotfiles/
 ├── android.zsh           # Android SDK 环境与工具函数
 ├── zinit-load.zsh        # Zinit 插件
 ├── gitconfig-xm-tech     # 链接为 ~/.gitconfig（私有 URL 放 ~/.gitconfig_private）
+├── git.commit.template   # Git 提交信息模板
 ├── tmux.conf             # Tmux 配置
+├── tigrc                 # tig 配置
 ├── coc-settings.json     # coc.nvim 配置
 ├── starship.toml         # 提示符配置
+├── fzf-git.sh/           # submodule：fzf-git
+├── z.lua/                # submodule：z.lua
+├── tmux/plugins/tpm/     # submodule：Tmux Plugin Manager
 ├── scripts/              # 依赖检查 / 语法检查 / 性能基准 / Brewfile 对比
+├── docs/                 # 详细文档（故障排查指南）
 ├── notes/                # 个人笔记与 demo（非配置类内容）
 ├── Makefile              # 自动化脚本
+├── install.sh            # 一键安装（make clean && make）
 ├── Brewfile              # Homebrew 包清单（brew/cask/tap/vscode）
-└── Brewfile.go           # go 工具清单（go install，单独安装）
+├── Brewfile.go           # go 工具清单（go install，单独安装）
+├── LICENSE               # MIT
+└── AUTHORS               # 作者
 ```
 
 ## 🐛 故障排查
@@ -154,6 +170,11 @@ dotfiles/
 1. 按 `<leader>tp` 切换到 Heavy 模式
 2. 使用 `lvim` 或 `pvim` 启动
 3. 查看 [故障排查指南](docs/troubleshooting.md#vim-相关问题) 的 Vim 章节
+
+### Vim 日志
+
+`~/.vim/logs` 默认只记录错误；每次启动会自动清理 7 天前或超出最近 100 个的旧日志。
+排查问题时用 `:SetLogLevel 4` 临时打开调试日志，`:CleanupOldLogs` 可手动清理。
 
 ### Zsh 启动慢
 

@@ -20,7 +20,7 @@ DOT_FILES := vimrc bashrc zshrc zprofile tmux.conf tigrc aliases.zsh funcs.zsh \
 ZINIT_SNIPPET_USER := $(shell echo $$HOME | sed 's|^/||; s|/|--|g')
 
 # 检查必要的命令是否存在
-REQUIRED_COMMANDS := git curl vim nc
+REQUIRED_COMMANDS := brew git curl vim nc
 
 # =================================================================
 # ===================== 主要目标 =================================
@@ -29,13 +29,14 @@ REQUIRED_COMMANDS := git curl vim nc
 # 默认目标：执行安装
 all: install
 
-# 安装目标：创建目录、创建符号链接、设置git、创建hushlogin文件、安装TPM
-install: brew_bundle check_deps create_dirs git_setup create_symlinks create_hushlogin \
+# 安装目标：创建目录、创建符号链接、创建hushlogin文件、安装TPM
+# 注意：check_deps 必须在 brew_bundle 之前，否则 brew 缺失时报错不友好
+install: check_deps brew_bundle create_dirs create_symlinks create_hushlogin \
          install_zinit init_starship install_vim_plug setup_vim_modular \
          install_tmux_plugin_manager fix_submodules
 
 # 清理所有创建的符号链接
-clean: clean_vim_modular clean_zinit_cache
+clean: clean_vim_modular clean_zinit_cache clean_vim_logs
 	@echo "Cleaning up symlinks..."
 	@for file in $(DOT_FILES); do \
 		rm -f "$(HOME_DIR)/.$$file"; \
@@ -64,6 +65,12 @@ clean_zinit_cache:
 	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.proxy.zsh"
 	@echo "Zinit cache cleaned."
 
+# 清理 Vim 日志（默认只保留最近 7 天 / 最多 100 个，但 clean 时全部清掉）
+clean_vim_logs:
+	@echo "Cleaning Vim logs..."
+	@rm -rf "$(HOME_DIR)/.vim/logs"
+	@echo "Vim logs cleaned."
+
 # =================================================================
 # ===================== 基础设置 =================================
 # =================================================================
@@ -86,7 +93,7 @@ create_dirs:
 	mkdir -p $(BACKUP_DIR)
 	mkdir -p $(HOME_DIR)/.cache/vim
 	# 注意：plugin/ 是复制而非符号链接，改动 plugin/ 后需重新执行 make install（或 make setup_vim_modular）
-	rsync -avz --progress --delete $(DOTFILES)/plugin/* ~/.vim/plugin/
+	rsync -a --delete --quiet $(DOTFILES)/plugin/* $(HOME_DIR)/.vim/plugin/
 
 # 创建hushlogin文件（用于禁止登录信息显示）
 create_hushlogin:
@@ -166,14 +173,9 @@ special_symlinks:
 # ===================== Git 配置 =================================
 # =================================================================
 
-# 设置git配置
-git_setup:
-	@echo "Setting up git configuration..."
-	git config --global --unset-all commit.template || true
-	git config --global commit.template "$(DOTFILES)/git.commit.template"
-	git config --global --unset-all core.editor || true
-	git config --global core.editor vim
-	@echo "Git configuration complete."
+# 说明：commit.template 与 core.editor 直接写在 gitconfig-xm-tech 中。
+# 不再用 `git config --global` 写入——那会经由 ~/.gitconfig 符号链接
+# 改写被跟踪的 gitconfig-xm-tech（每次 make install 弄脏工作树）。
 
 # =================================================================
 # ===================== Vim 配置 =================================
@@ -184,19 +186,17 @@ install_vim_plug:
 	@echo "Installing vim-plug..."
 	@mkdir -p $(HOME_DIR)/.vim/autoload/ && \cp -f $(DOTFILES)/plug.vim $(HOME_DIR)/.vim/autoload/plug.vim
 
-# 更新vim-plug插件管理器
+# 更新vim-plug插件管理器（同时更新仓库内副本与 ~/.vim/autoload）
 update_vim_plug:
-	@echo "Installing vim-plug..."
-	curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-		https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim || \
+	@echo "Updating vim-plug..."
+	@curl -fsSL https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim -o /tmp/plug.vim.new || \
 		{ echo "Error downloading vim-plug. Trying alternative URL..."; \
-		  curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-		  https://cdn.jsdelivr.net/gh/junegunn/vim-plug/plug.vim || \
-		  { echo "Failed to install vim-plug"; exit 1; }; \
+		  curl -fsSL https://cdn.jsdelivr.net/gh/junegunn/vim-plug/plug.vim -o /tmp/plug.vim.new || \
+		  { echo "Failed to install vim-plug"; rm -f /tmp/plug.vim.new; exit 1; }; \
 		}
-	# 当前目录备份1份
-	@\cp -f ~/.vim/autoload/plug.vim .
-	@echo "vim-plug installed successfully."
+	@mv /tmp/plug.vim.new "$(DOTFILES)/plug.vim"
+	@cp -f "$(DOTFILES)/plug.vim" "$(HOME_DIR)/.vim/autoload/plug.vim"
+	@echo "vim-plug updated in repo and ~/.vim/autoload (remember to commit plug.vim)."
 
 # 设置vim模块化配置
 setup_vim_modular:
@@ -227,29 +227,32 @@ clean_vim_modular:
 # =================================================================
 
 # 安装 Tmux Plugin Manager (TPM)
+# 仓库里有 submodule 时链接到仓库；否则直接 clone 到 ~/.tmux/plugins/tpm（不污染仓库）
 install_tmux_plugin_manager:
 	@echo "Installing Tmux Plugin Manager (TPM)..."
-	@mkdir -p "$(DOTFILES)/tmux/plugins"
 	@mkdir -p "$(HOME_DIR)/.tmux/plugins"
-	@if [ ! -d "$(DOTFILES)/tmux/plugins/tpm" ]; then \
-		git clone https://github.com/tmux-plugins/tpm "$(DOTFILES)/tmux/plugins/tpm" || \
-		{ echo "Error cloning TPM. Trying alternative URL..."; \
-		  git clone https://gitee.com/mirrors/tpm.git "$(DOTFILES)/tmux/plugins/tpm" || \
-		  { echo "Failed to install TPM"; exit 1; }; \
-		}; \
+	@if [ -d "$(DOTFILES)/tmux/plugins/tpm" ]; then \
+		echo "Using TPM submodule at $(DOTFILES)/tmux/plugins/tpm"; \
+		if [ -L "$(DOTFILES)/tmux/plugins/tpm/tpm" ]; then \
+			echo "Removing circular symlink $(DOTFILES)/tmux/plugins/tpm/tpm"; \
+			rm -f "$(DOTFILES)/tmux/plugins/tpm/tpm"; \
+		fi; \
+		if [ -d "$(HOME_DIR)/.tmux/plugins/tpm" ] && [ ! -L "$(HOME_DIR)/.tmux/plugins/tpm" ]; then \
+			echo "Backing up existing $(HOME_DIR)/.tmux/plugins/tpm to $(BACKUP_DIR)/"; \
+			mkdir -p "$(BACKUP_DIR)/tmux/plugins"; \
+			cp -r "$(HOME_DIR)/.tmux/plugins/tpm" "$(BACKUP_DIR)/tmux/plugins/"; \
+			rm -rf "$(HOME_DIR)/.tmux/plugins/tpm"; \
+		fi; \
+		ln -sf "$(DOTFILES)/tmux/plugins/tpm" "$(HOME_DIR)/.tmux/plugins/tpm"; \
+	else \
+		if [ ! -d "$(HOME_DIR)/.tmux/plugins/tpm" ]; then \
+			git clone https://github.com/tmux-plugins/tpm "$(HOME_DIR)/.tmux/plugins/tpm" || \
+			{ echo "Error cloning TPM. Trying alternative URL..."; \
+			  git clone https://gitee.com/mirrors/tpm.git "$(HOME_DIR)/.tmux/plugins/tpm" || \
+			  { echo "Failed to install TPM"; exit 1; }; \
+			}; \
+		fi; \
 	fi
-	@# 检查并删除可能存在的循环软链接
-	@if [ -L "$(DOTFILES)/tmux/plugins/tpm/tpm" ]; then \
-		echo "Removing circular symlink $(DOTFILES)/tmux/plugins/tpm/tpm"; \
-		rm -f "$(DOTFILES)/tmux/plugins/tpm/tpm"; \
-	fi
-	@if [ -d "$(HOME_DIR)/.tmux/plugins/tpm" ] && [ ! -L "$(HOME_DIR)/.tmux/plugins/tpm" ]; then \
-		echo "Backing up existing $(HOME_DIR)/.tmux/plugins/tpm to $(BACKUP_DIR)/"; \
-		mkdir -p "$(BACKUP_DIR)/tmux/plugins"; \
-		cp -r "$(HOME_DIR)/.tmux/plugins/tpm" "$(BACKUP_DIR)/tmux/plugins/"; \
-		rm -rf "$(HOME_DIR)/.tmux/plugins/tpm"; \
-	fi
-	ln -sf "$(DOTFILES)/tmux/plugins/tpm" "$(HOME_DIR)/.tmux/plugins/tpm"
 	@echo "TPM installed successfully."
 	@echo "To install tmux plugins, start tmux and press prefix + I (capital I)."
 
@@ -278,16 +281,6 @@ init_starship:
 	ln -sf "$(DOTFILES)/starship.toml" "$(CONFIG_DIR)/starship.toml"
 	@echo "Starship prompt initialized."
 
-# 重新加载zsh配置
-reload_zsh:
-	@echo "To reload zsh configuration, please run: source ~/.zshrc"
-
-# 重新加载zsh函数路径
-reload_fpath:
-	@echo "Reloading zsh function path..."
-	rm -f ~/.zcompdump || true
-	compinit || true
-
 # =================================================================
 # ===================== 网络和工具 ================================
 # =================================================================
@@ -305,17 +298,6 @@ fix_submodules:
 	git submodule deinit -f --all
 	git submodule update --init --recursive
 	@echo "Git submodules fixed."
-
-# 修复githubusercontent访问问题
-fix_ghusercontent:
-	@echo "Checking GitHub raw content access..."
-	if ! grep -q "raw.githubusercontent.com" /etc/hosts; then \
-		echo "Adding raw.githubusercontent.com to /etc/hosts..."; \
-		sudo sh -c 'echo "199.232.68.133 raw.githubusercontent.com" >> /etc/hosts'; \
-		echo "Added raw.githubusercontent.com to /etc/hosts."; \
-	else \
-		echo "raw.githubusercontent.com already in /etc/hosts."; \
-	fi
 
 # =================================================================
 # ===================== Homebrew 包管理 ===========================
@@ -435,13 +417,13 @@ help:
 	@echo "  $(GREEN)special_symlinks$(RESET)  - Create symlinks for special files"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)Git 配置:$(RESET)"
-	@echo "  $(GREEN)git_setup$(RESET)         - Set up git configuration"
 	@echo "  $(GREEN)fix_submodules$(RESET)    - Check and fix git submodules"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)Vim 配置:$(RESET)"
 	@echo "  $(GREEN)install_vim_plug$(RESET)  - Install vim-plug plugin manager"
 	@echo "  $(GREEN)setup_vim_modular$(RESET) - Set up modular Vim configuration"
 	@echo "  $(GREEN)clean_vim_modular$(RESET) - Remove modular Vim configuration symlinks"
+	@echo "  $(GREEN)clean_vim_logs$(RESET)    - Remove Vim logs"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)Tmux 配置:$(RESET)"
 	@echo "  $(GREEN)install_tmux_plugin_manager$(RESET) - Install Tmux Plugin Manager (TPM)"
@@ -449,11 +431,6 @@ help:
 	@echo "$(BLUE)$(BOLD)Shell 配置:$(RESET)"
 	@echo "  $(GREEN)install_zinit$(RESET)     - Install zinit plugin manager"
 	@echo "  $(GREEN)init_starship$(RESET)     - Initialize starship prompt"
-	@echo "  $(GREEN)reload_zsh$(RESET)        - Instructions to reload zsh configuration"
-	@echo "  $(GREEN)reload_fpath$(RESET)      - Reload zsh function path"
-	@echo ""
-	@echo "$(BLUE)$(BOLD)网络和工具:$(RESET)"
-	@echo "  $(GREEN)fix_ghusercontent$(RESET) - Fix GitHub raw content access"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)Homebrew 包管理:$(RESET)"
 	@echo "  $(GREEN)bundle$(RESET)            - Install packages from Brewfile"
@@ -470,8 +447,8 @@ help:
 # 声明伪目标（不创建实际文件的目标）
 .PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_go bundle_all bundle_check bundle_dump \
         brew_bundle brew-upgrade brew-cleanup brew-status create_dirs create_symlinks \
-        dot_symlinks special_symlinks git_setup create_hushlogin fix_ghusercontent \
+        dot_symlinks special_symlinks create_hushlogin \
         install_vim_plug install_zinit init_starship \
-        reload_zsh reload_fpath help setup_vim_modular clean_vim_modular \
+        help setup_vim_modular clean_vim_modular clean_vim_logs \
         install_tmux_plugin_manager fix_submodules \
         clean_zinit_cache

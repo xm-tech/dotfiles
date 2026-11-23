@@ -59,13 +59,9 @@ export PATH=$PATH:$DOTNET_TOOLS
 # API keys and sensitive configs are in ~/.zsh_private (NOT tracked by git)
 if [[ -f ~/.local/share/zinit/zinit.git/zinit.zsh ]]; then
   source ~/.local/share/zinit/zinit.git/zinit.zsh
-#   
   # 加载 zinit 插件配置
   [[ -f ~/.zinit-load.zsh ]] && source ~/.zinit-load.zsh
 fi
-
-# z.lua 延迟加载（放在配置末尾，在 Starship 等加载完后）
-# 使用 once 标志避免重复加载
 
 # 优化 zsh 内置功能
 # 注意：不能用 { ... } &! 后台执行——子 shell 中的设置不会影响当前 shell

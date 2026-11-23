@@ -7,8 +7,10 @@
 let g:vim_log_dir = expand('~/.vim/logs')
 let g:vim_log_file = g:vim_log_dir . '/vim_' . strftime('%Y%m%d_%H%M%S') . '.log'
 let g:vim_debug_mode = 0
-let g:vim_log_level = 4  " 0=关闭, 1=错误, 2=警告, 3=信息, 4=调试
+" 默认只记录错误；需要排查时用 :SetLogLevel 4 临时打开调试日志
+let g:vim_log_level = 1  " 0=关闭, 1=错误, 2=警告, 3=信息, 4=调试
 let g:vim_log_max_size = 1024 * 1024  " 1MB
+let g:vim_log_max_files = 100  " 最多保留的日志文件数
 let g:vim_log_initialized = 0
 
 " 确保日志目录存在
@@ -165,22 +167,26 @@ function! ViewLatestLog()
   endif
 endfunction
 
-" 清理旧日志文件 (保留最近7天)
+" 清理旧日志文件（超过 7 天或超过 g:vim_log_max_files 个的最旧文件）
 function! CleanupOldLogs()
-  let l:log_files = split(glob(g:vim_log_dir . '/*.log'), '\n')
+  let l:log_files = sort(split(glob(g:vim_log_dir . '/*.log'), '\n'), {a, b -> getftime(b) - getftime(a)})
   let l:now = localtime()
   let l:one_week = 7 * 24 * 60 * 60  " 一周的秒数
   let l:deleted = 0
-  
+  let l:kept = 0
+
   for l:file in l:log_files
-    if l:now - getftime(l:file) > l:one_week
+    if l:now - getftime(l:file) > l:one_week || l:kept >= g:vim_log_max_files
       call delete(l:file)
       let l:deleted += 1
+    else
+      let l:kept += 1
     endif
   endfor
-  
-  call LogInfo('已删除 ' . l:deleted . ' 个旧日志文件')
-  echo '已删除 ' . l:deleted . ' 个旧日志文件'
+
+  if l:deleted > 0
+    call LogInfo('已删除 ' . l:deleted . ' 个旧日志文件')
+  endif
 endfunction
 
 " 强制刷新日志缓冲区
@@ -213,6 +219,7 @@ command! LoggingStatus call CheckLoggingStatus()
 " 自动命令 - 记录重要事件
 augroup vim_logging
   autocmd!
+  autocmd VimEnter * call CleanupOldLogs()
   autocmd VimEnter * call LogInfo('Vim 会话开始')
   autocmd VimLeave * call LogInfo('Vim 会话结束')
   autocmd BufReadPost * call LogDebug('打开文件: ' . expand('%:p'))
