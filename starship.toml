@@ -3,8 +3,8 @@ add_newline = false
 
 # 自定义提示符符号
 [character]
-success_symbol = "[➜](bold green)"
-error_symbol = "[✗](bold red)"
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
 
 # 自定义目录显示
 [directory]
