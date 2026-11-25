@@ -1,6 +1,8 @@
 # Homebrew 包清单：tap / brew / cask / vscode（formula 为 brew leaves 口径）
 # go 工具见 Brewfile.go（单独安装：make bundle_go）
 # 由 make bundle_dump 生成
+# 注意：Alacritty 的 cask 已被 Homebrew 禁用（Gatekeeper），需手动安装 0.17+：
+#   https://github.com/alacritty/alacritty/releases
 
 tap "drawthingsai/draw-things"
 brew "apktool"
@@ -90,7 +92,6 @@ brew "wget"
 brew "zlib"
 cask "1password"
 cask "1password-cli"
-cask "alacritty"
 cask "alfred"
 cask "anaconda"
 cask "android-commandlinetools"

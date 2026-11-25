@@ -46,6 +46,7 @@ clean: clean_vim_modular clean_zinit_cache clean_vim_logs
 	rm -f "$(HOME_DIR)/.fzf-git.sh"
 	rm -f "$(HOME_DIR)/.z.lua"
 	rm -f "$(CONFIG_DIR)/starship.toml"
+	rm -f "$(CONFIG_DIR)/alacritty/alacritty.toml"
 	rm -f "$(HOME_DIR)/.vim/coc-settings.json"
 	@# 检查并删除可能存在的循环软链接
 	@if [ -L "$(DOTFILES)/tmux/plugins/tpm/tpm" ]; then \
@@ -90,6 +91,7 @@ create_dirs:
 	mkdir -p $(HOME_DIR)/.vim/plugin
 	mkdir -p $(HOME_DIR)/.vim/autoload
 	mkdir -p $(CONFIG_DIR)
+	mkdir -p $(CONFIG_DIR)/alacritty
 	mkdir -p $(BACKUP_DIR)
 	mkdir -p $(HOME_DIR)/.cache/vim
 	# 注意：plugin/ 是复制而非符号链接，改动 plugin/ 后需重新执行 make install（或 make setup_vim_modular）
@@ -159,6 +161,16 @@ special_symlinks:
 	fi
 	ln -sf "$(DOTFILES)/starship.toml" "$(CONFIG_DIR)/starship.toml"
 	@echo "Created symlink: $(CONFIG_DIR)/starship.toml -> $(DOTFILES)/starship.toml"
+
+	@# alacritty
+	@if [ -f "$(CONFIG_DIR)/alacritty/alacritty.toml" ] && [ ! -L "$(CONFIG_DIR)/alacritty/alacritty.toml" ]; then \
+		echo "Backing up existing $(CONFIG_DIR)/alacritty/alacritty.toml to $(BACKUP_DIR)/"; \
+		mkdir -p "$(BACKUP_DIR)"; \
+		cp "$(CONFIG_DIR)/alacritty/alacritty.toml" "$(BACKUP_DIR)/"; \
+	fi
+	@mkdir -p "$(CONFIG_DIR)/alacritty"
+	ln -sf "$(DOTFILES)/alacritty.toml" "$(CONFIG_DIR)/alacritty/alacritty.toml"
+	@echo "Created symlink: $(CONFIG_DIR)/alacritty/alacritty.toml -> $(DOTFILES)/alacritty.toml"
 	
 	@# coc-settings.json
 	@if [ -f "$(HOME_DIR)/.vim/coc-settings.json" ] && [ ! -L "$(HOME_DIR)/.vim/coc-settings.json" ]; then \

@@ -113,7 +113,7 @@ make brew-upgrade         # 升级 formula / cask / go 工具
 make brew-cleanup         # 清理旧版本、缓存与不再依赖的包
 make brew-status          # 查看过期包、Brewfile 差异、可清理空间
 make clean_zinit_cache    # 清理 Zinit 缓存
-make check_syntax         # 检查 shell/vim/tmux 配置语法
+make check_syntax         # 检查 shell/vim/tmux/JSON 配置语法
 make benchmark            # 启动性能基准测试
 make help                 # 查看所有命令
 ```
@@ -146,6 +146,7 @@ dotfiles/
 ├── gitconfig-xm-tech     # 链接为 ~/.gitconfig（私有 URL 放 ~/.gitconfig_private）
 ├── git.commit.template   # Git 提交信息模板
 ├── tmux.conf             # Tmux 配置
+├── alacritty.toml        # Alacritty 配置（CMD 键位映射到 tmux 前缀）
 ├── tigrc                 # tig 配置
 ├── coc-settings.json     # coc.nvim 配置
 ├── starship.toml         # 提示符配置

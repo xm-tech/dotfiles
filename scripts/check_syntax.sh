@@ -90,6 +90,32 @@ for file in "${json_files[@]}"; do
 done
 
 echo ""
+
+# 检查 tmux 配置语法（需要能起一个临时 server；起不来则跳过）
+echo "检查 tmux 配置语法..."
+echo "----------------------------------------"
+
+if command -v tmux >/dev/null 2>&1; then
+    tmux_sock="dotfiles-syntax-$$"
+    tmux_err=$(mktemp)
+    if tmux -L "$tmux_sock" -f /dev/null new-session -d 2>/dev/null; then
+        if tmux -L "$tmux_sock" source-file -n "$PWD/tmux.conf" 2>"$tmux_err"; then
+            echo -e "${GREEN}✓${NC} tmux.conf"
+        else
+            echo -e "${RED}✗${NC} tmux.conf - 语法错误"
+            head -5 "$tmux_err"
+            errors=$((errors + 1))
+        fi
+        tmux -L "$tmux_sock" kill-server 2>/dev/null || true
+    else
+        echo -e "${YELLOW}⚠${NC} 无法启动临时 tmux server，跳过 tmux 检查"
+    fi
+    rm -f "$tmux_err"
+else
+    echo -e "${YELLOW}⚠${NC} tmux 未安装，跳过 tmux 检查"
+fi
+
+echo ""
 echo "========================================"
 if [ $errors -eq 0 ]; then
     echo -e "${GREEN}✓ 所有配置文件语法正确${NC}"

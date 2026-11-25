@@ -1,0 +1,35 @@
+# Alacritty 0.17+ 配置：把 CMD 组合键映射成 tmux 前缀 C-q（0x11）序列。
+# 安装：make install 会把本文件链接到 ~/.config/alacritty/alacritty.toml。
+# 修改后 Alacritty 会自动重载；若未生效，重启 Alacritty。
+#
+# \u0011 即 C-q；例如 "\u0011v" 就是 C-q v，对应 tmux.conf 里的 split-window。
+[keyboard]
+bindings = [
+  # 分屏：CMD+D / CMD+Shift+D
+  { key = "D",          mods = "Command",       chars = "\u0011v" },
+  { key = "D",          mods = "Command|Shift", chars = "\u0011s" },
+  # kill-pane（无确认，沿用旧行为）
+  { key = "W",          mods = "Command",       chars = "\u0011x" },
+  # 选择 pane：CMD+H/J/K/L
+  { key = "H",          mods = "Command",       chars = "\u0011h" },
+  { key = "J",          mods = "Command",       chars = "\u0011j" },
+  { key = "K",          mods = "Command",       chars = "\u0011k" },
+  { key = "L",          mods = "Command",       chars = "\u0011l" },
+  # 新建窗口：CMD+T
+  { key = "T",          mods = "Command",       chars = "\u0011c" },
+  # 切换窗口：CMD+1..9
+  { key = "Key1",       mods = "Command",       chars = "\u00111" },
+  { key = "Key2",       mods = "Command",       chars = "\u00112" },
+  { key = "Key3",       mods = "Command",       chars = "\u00113" },
+  { key = "Key4",       mods = "Command",       chars = "\u00114" },
+  { key = "Key5",       mods = "Command",       chars = "\u00115" },
+  { key = "Key6",       mods = "Command",       chars = "\u00116" },
+  { key = "Key7",       mods = "Command",       chars = "\u00117" },
+  { key = "Key8",       mods = "Command",       chars = "\u00118" },
+  { key = "Key9",       mods = "Command",       chars = "\u00119" },
+  # 调整 pane 大小：CMD+方向键
+  { key = "ArrowLeft",  mods = "Command",       chars = "\u0011H" },
+  { key = "ArrowDown",  mods = "Command",       chars = "\u0011J" },
+  { key = "ArrowUp",    mods = "Command",       chars = "\u0011K" },
+  { key = "ArrowRight", mods = "Command",       chars = "\u0011L" },
+]

@@ -366,6 +366,58 @@
 
 ---
 
+### 问题：升级 tmux 后 `tmux a` 报 `open terminal failed: not a terminal`
+
+**症状**：`tmux ls` 能正常列出会话，但 `tmux a` 报错：
+
+```text
+open terminal failed: not a terminal
+```
+
+常见于用 Homebrew 升级 tmux 之后，旧 server 仍在运行。
+
+**原因**：client 与 server 版本不一致。升级后的新 client 连接旧 server 时协议不匹配；`tmux ls` 不初始化终端，所以看起来正常。
+
+**排查**：
+
+```bash
+tmux -V                       # 新 client 版本
+tmux display -p '#{version}'  # 正在运行的 server 版本
+```
+
+**解决**：
+
+1. 先保存工作（如 `Ctrl-q` + `Ctrl-s` 触发 tmux-resurrect 保存）。
+2. 退出所有客户端，重启 server：
+   ```bash
+   tmux kill-server
+   tmux new -s ludo
+   ```
+   注意：这会杀掉 server 里正在运行的程序；resurrect 恢复的是布局和启动命令，进程状态不会恢复。
+3. 若必须保留旧会话，可临时安装与 server 相同版本的 tmux client 来 attach。
+
+---
+
+### 问题：Claude Code / pi 提示 extended-keys 或 extended-keys-format
+
+**症状**：Claude Code 提示 `tmux extended-keys is off`；或 pi 提示 `extended-keys-format is xterm. Pi works best with csi-u`。
+
+**解决**：确认 `~/.tmux.conf`（本仓库 `tmux.conf`）包含：
+
+```tmux
+set -s extended-keys on
+set -s extended-keys-format csi-u
+set -as terminal-features 'alacritty:extkeys'
+```
+
+然后：
+
+1. 执行 `tmux source-file ~/.tmux.conf`
+2. detach / attach 一次（terminal features 在 attach 时应用）
+3. 重启 Claude Code / pi
+
+---
+
 ## coc.nvim 相关问题
 
 ### 问题：Python 补全不工作

@@ -17,7 +17,8 @@ echo "Dumping Homebrew packages..."
 {
   brew tap | sort | sed 's/^/tap "/; s/$/"/'
   brew leaves | sort | sed 's/^/brew "/; s/$/"/'
-  brew list --cask 2>/dev/null | sort | sed 's/^/cask "/; s/$/"/'
+  # alacritty cask 已被 Homebrew 禁用（Gatekeeper），改用官方 dmg 手动安装
+  brew list --cask 2>/dev/null | grep -vx 'alacritty' | sort | sed 's/^/cask "/; s/$/"/'
   if command -v code >/dev/null 2>&1; then
     code --list-extensions 2>/dev/null | sort | sed 's/^/vscode "/; s/$/"/'
   fi
@@ -29,6 +30,8 @@ grep -E '^go ' Brewfile.go | sort -u > "$tmp/go" || true
   echo "# Homebrew 包清单：tap / brew / cask / vscode（formula 为 brew leaves 口径）"
   echo "# go 工具见 Brewfile.go（单独安装：make bundle_go）"
   echo "# 由 make bundle_dump 生成"
+  echo "# 注意：Alacritty 的 cask 已被 Homebrew 禁用（Gatekeeper），需手动安装 0.17+："
+  echo "#   https://github.com/alacritty/alacritty/releases"
   echo
   cat "$tmp/main"
 } > Brewfile
