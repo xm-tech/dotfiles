@@ -7,7 +7,7 @@
 # - go 工具沿用现有 Brewfile.go（brew 无法自动发现 go install 装的工具）
 set -uo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

@@ -15,7 +15,7 @@
 	autocrlf = input
 	pager = diff-so-fancy | less --tabs=4 -RFX
 [commit]
-	template = /Users/maxiongmiao/dotfiles/git.commit.template
+	template = ~/dotfiles/git.commit.template
 [http]
 	postBuffer = 524288000
 [color]
@@ -36,5 +36,3 @@
 # 公司内部仓库地址等机器相关配置，放在 ~/.gitconfig_private（不入库）
 [include]
 	path = ~/.gitconfig_private
-[safe]
-	directory = /opt/homebrew/Library/Taps/homebrew/homebrew-services

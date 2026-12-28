@@ -21,8 +21,8 @@ export GOPROXY=https://goproxy.cn,direct
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$PATH
 
-# 设置Java环境变量
-export JAVA_HOME=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+# 设置Java环境变量（与 Brewfile 中的 openjdk@17 保持一致）
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 export PATH=$JAVA_HOME/bin:$PATH
 # CLASSPATH 需要包含 jar 文件，使用 glob 匹配
 if [[ -d "$JAVA_HOME/lib" ]]; then
@@ -87,12 +87,15 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # z.lua 加载 - 放在末尾确保其他配置已加载
 # 使用 'once' 标志避免重复加载
-if [[ -f ~/.z.lua ]]; then
+if [[ -f ~/.z.lua ]] && (( $+commands[lua] )); then
   eval "$(lua ~/.z.lua --init zsh once enhanced)"
 fi
 
 # kimi-code
 export PATH="$HOME/.kimi-code/bin:$PATH"
+
+# MiniMax Code CLI
+export PATH="$HOME/.minimax-code/bin:$PATH"
 
 # PATH 最终去重：`export PATH=...` 的赋值不经过 path 数组的唯一化规则，
 # 因此上面各种 prepend 可能重复；在末尾统一收敛一次（保留首次出现的位置）

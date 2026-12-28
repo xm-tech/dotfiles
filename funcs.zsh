@@ -7,8 +7,12 @@ function kubelog(){
 		kubectl logs -n $1 $2 --tail $3 -f
 		return
 	fi
-	## $1:podname, $2:linenum
-	kubectl logs $1 --tail $2 -f
+	## $1:podname, $2:linenum（可选）
+	if [ $# -ge 2 ]; then
+		kubectl logs $1 --tail $2 -f
+	else
+		kubectl logs $1 -f
+	fi
 }
 
 function kubeps(){

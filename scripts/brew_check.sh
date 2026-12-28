@@ -7,7 +7,7 @@
 # - 部分包被 Homebrew 改名/设为别名（如 sdl2-compat 的 keg 仍叫 sdl2），用 brew info 的 installed 字段判定
 set -uo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 fail=0
 

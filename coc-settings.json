@@ -52,39 +52,8 @@
     "python",
     "lua"
   ],
-  // 是否启用Python代码检查
-  "python.linting.enabled": true,
-  // 是否启用pylint作为Python代码检查工具
-  "python.linting.pylintEnabled": true,
-  // Python代码格式化工具，使用yapf
-  "python.formatting.provider": "yapf",
-  // 语言服务器配置部分，为不同语言提供智能功能
+  // 语言服务器配置部分；Go 由 coc-go 扩展提供 gopls，避免与 languageserver 重复注册
   "languageserver": {
-    // Go语言服务器配置
-    "golang": {
-      // Go语言服务器命令
-      "command": "gopls",
-      // 项目根目录标识文件，用于确定工作区范围
-      "rootPatterns": [
-        "go.mod",
-        ".git/"
-      ],
-      // 该服务器处理的文件类型
-      "filetypes": [
-        "go"
-      ],
-      // 初始化选项，优化性能
-      "initializationOptions": {
-        // 禁用静态检查，减少CPU使用
-        "staticcheck": false,
-        // 禁用占位符，简化补全
-        "usePlaceholders": false,
-        // 禁用未导入包的补全，提高性能
-        "completeUnimported": false,
-        // 禁用深度补全，提高性能
-        "deepCompletion": false
-      }
-    },
     "clangd": {
       "command": "clangd",
       "rootPatterns": [
@@ -104,7 +73,6 @@
       ],
       "initializationOptions": {
         "fallbackFlags": [
-          "-Ie:/local/vcpkg/installed/x86-mingw-dynamic/include",
           "-Wall"
         ]
       }

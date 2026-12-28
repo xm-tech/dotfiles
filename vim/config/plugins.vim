@@ -33,11 +33,7 @@ endfunction
 
 " FIXME replace c-space ==================== coc-browser ====================
 " Use <c-space> to trigger completion
-if has('nvim')
-  inoremap <silent><expr> <c-space> coc#refresh()
-else
-  inoremap <silent><expr> <c-space> coc#refresh()
-endif
+inoremap <silent><expr> <c-space> coc#refresh()
 " Make <CR> auto-select the first completion item
 inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
 

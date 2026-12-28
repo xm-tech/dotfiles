@@ -145,9 +145,16 @@ if exists('$TMUX')
 endif
 
 " Add command to quickly disable features when vim becomes slow
+function! s:DisableCoc()
+  let g:coc_enabled = 0
+  if exists(':CocDisable') == 2
+    silent! CocDisable
+  endif
+endfunction
+
 command! LightMode call s:EnableLightMode()
 function! s:EnableLightMode()
-  let g:coc_enabled = 0
+  call s:DisableCoc()
   syntax off
   set lazyredraw
   set nocursorline
@@ -193,7 +200,7 @@ function! s:TogglePerformanceMode()
     echo "Performance mode: Light"
   else
     " Heavy mode
-    let g:coc_enabled = 0
+    call s:DisableCoc()
     syntax off
     set noshowcmd
     set nocursorline

@@ -61,9 +61,9 @@ clean: clean_vim_modular clean_zinit_cache clean_vim_logs
 # 清理 zinit 缓存
 clean_zinit_cache:
 	@echo "Cleaning zinit cache..."
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.aliases.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.funcs.zsh"
-	@rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/.proxy.zsh"
+	@for snippet in .aliases.zsh .funcs.zsh .proxy.zsh .fzf-git.sh .git.zsh .z.lua .zsh_private; do \
+		rm -rf "$(HOME_DIR)/.local/share/zinit/snippets/$(ZINIT_SNIPPET_USER)/$$snippet"; \
+	done
 	@echo "Zinit cache cleaned."
 
 # 清理 Vim 日志（默认只保留最近 7 天 / 最多 100 个，但 clean 时全部清掉）
@@ -307,7 +307,7 @@ fix_submodules:
 			rm -f "$$submodule/$$submodule"; \
 		fi; \
 	done
-	git submodule deinit -f --all
+	git submodule sync --recursive
 	git submodule update --init --recursive
 	@echo "Git submodules fixed."
 
@@ -455,12 +455,15 @@ help:
 	@echo "  $(GREEN)brew-status$(RESET)       - Show outdated packages, Brewfile diff, cleanup estimate"
 	@echo ""
 	@echo "$(BLUE)$(BOLD)系统工具安装:$(RESET)"
+	@echo "  $(GREEN)check_deps_full$(RESET)   - Run full dependency check"
+	@echo "  $(GREEN)check_syntax$(RESET)      - Check config file syntax"
+	@echo "  $(GREEN)benchmark$(RESET)         - Run startup performance benchmark"
 
 # 声明伪目标（不创建实际文件的目标）
 .PHONY: all clean install check_deps check_deps_full check_syntax benchmark bundle bundle_go bundle_all bundle_check bundle_dump \
         brew_bundle brew-upgrade brew-cleanup brew-status create_dirs create_symlinks \
         dot_symlinks special_symlinks create_hushlogin \
-        install_vim_plug install_zinit init_starship \
+        install_vim_plug update_vim_plug install_zinit init_starship \
         help setup_vim_modular clean_vim_modular clean_vim_logs \
         install_tmux_plugin_manager fix_submodules \
         clean_zinit_cache

@@ -159,8 +159,8 @@ android_localprops() {
 # =====================================================================
 # 5. JDK 切换 —— 老工程的坑
 # =====================================================================
-# 全局 JAVA_HOME 是 openjdk 23 (见 ~/.zshrc)。但 AGP 4.x + Gradle 6.x
-# (典型: Gradle 6.8.3 + AGP 4.1.2) 只支持 JDK 8~15, 用 23 会直接失败。
+# 全局 JAVA_HOME 是 openjdk@17 (见 ~/.zshrc)。但 AGP 4.x + Gradle 6.x
+# (典型: Gradle 6.8.3 + AGP 4.1.2) 只支持 JDK 8~15, 用 17 会直接失败。
 # 这种工程需要 JDK 11: brew install openjdk@11  →  android_jdk 11
 # 也可以不动 shell, 直接写进项目的 gradle.properties:
 #   org.gradle.java.home=/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home

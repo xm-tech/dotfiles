@@ -9,7 +9,7 @@
 - 🚀 **高性能**: Vim 三级性能模式，Zsh 延迟加载，启动时间 <300ms
 - 🧩 **模块化**: Vim 7 模块配置，Zsh 功能分离
 - 🔧 **自动化**: Makefile 管理，一键安装/清理/备份
-- 🎨 **开发友好**: 40+ Git 别名，K8s 函数，fzf/z.lua 集成
+- 🎨 **开发友好**: 常用 Git 别名，K8s 函数，fzf/z.lua 集成
 
 ## 📦 核心工具
 
@@ -24,6 +24,10 @@
 ### 前提条件
 
 macOS 系统（其他系统需手动安装依赖）
+
+> Alacritty 的 cask 已被 Homebrew 禁用，需从
+> [alacritty releases](https://github.com/alacritty/alacritty/releases) 手动安装 0.17+；
+> `make install` 只负责把 `alacritty.toml` 链接到 `~/.config/alacritty/`。
 
 ### 新机器安装
 
@@ -135,7 +139,7 @@ dotfiles/
 │   ├── filetypes.vim     # 文件类型
 │   ├── statusline.vim    # 状态栏
 │   └── logging.vim       # 日志
-├── vim/plugin/init/      # plugin/init 脚本（rsync 到 ~/.vim/plugin）
+├── plugin/init/          # Vim 启动时自动加载的插件脚本（rsync 到 ~/.vim/plugin）
 ├── zshrc                 # Zsh 主配置
 ├── zprofile              # 登录 shell（brew shellenv）
 ├── aliases.zsh           # 别名定义
@@ -168,7 +172,7 @@ dotfiles/
 
 ### Vim 卡顿
 
-1. 按 `<leader>tp` 切换到 Heavy 模式
+1. 按 `<leader>tp` 循环切换性能模式（Normal → Light → Heavy）
 2. 使用 `lvim` 或 `pvim` 启动
 3. 查看 [故障排查指南](docs/troubleshooting.md#vim-相关问题) 的 Vim 章节
 

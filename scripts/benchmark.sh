@@ -75,8 +75,8 @@ fi
 # 显示最慢的 5 个插件
 echo ""
 echo "最慢的 5 个插件/配置:"
-grep "sourcing" "$vim_log" | sort -k2 -n -r | head -5 | while read -r line; do
-    time=$(echo "$line" | awk '{print $1}')
+grep "sourcing" "$vim_log" | sort -k1 -n -r | head -5 | while read -r line; do
+    time=$(echo "$line" | awk '{print $1}' | tr -d ':')
     file=$(echo "$line" | awk '{print $NF}')
     echo "  ${time}ms - $(basename "$file")"
 done

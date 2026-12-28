@@ -39,7 +39,13 @@ check_command() {
     local desc=$2
     
     if command -v "$cmd" &> /dev/null; then
-        local version=$(command "$cmd" --version 2>&1 | head -1 | cut -d' ' -f1-3)
+        local version
+        case "$cmd" in
+            tmux) version=$(command tmux -V 2>&1 | head -1) ;;
+            lua)  version=$(command lua -v 2>&1 | head -1 | cut -d' ' -f1-2) ;;
+            vim)  version=$(command vim --version 2>&1 | sed -n '1s/.*IMproved \([0-9][0-9.]*\).*/vim \1/p') ;;
+            *)    version=$(command "$cmd" --version 2>&1 | head -1 | cut -d' ' -f1-3) ;;
+        esac
         echo -e "${GREEN}✓${NC} $cmd - $desc ${YELLOW}($version)${NC}"
         return 0
     else

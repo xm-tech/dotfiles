@@ -24,7 +24,7 @@ augroup filetypedetect
   autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
   autocmd FileType json setlocal expandtab shiftwidth=2 tabstop=2
   autocmd FileType ruby setlocal expandtab shiftwidth=2 tabstop=2
-  autocmd FileType make set noexpandtab shiftwidth=8 softtabstop=0
+  autocmd FileType make setlocal noexpandtab shiftwidth=8 softtabstop=0
   autocmd FileType cs setlocal expandtab shiftwidth=4 tabstop=4 softtabstop=4
 
   " Language specific mappings

@@ -77,4 +77,4 @@ else
   echo "警告: fzf 未安装，请使用 'brew install fzf' 安装"
 fi
 
-# z.lua 通过 zshrc 后台异步加载（已移除 zinit 管理）
+# z.lua 由 zshrc 同步加载（已移除 zinit 管理）
